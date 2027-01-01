@@ -105,6 +105,7 @@ body {
   color: var(--ink-on-dark);
   text-decoration: none;
   white-space: nowrap;
+  margin-right: auto;
   transition: color 200ms var(--ease-out);
 }
 
@@ -112,6 +113,58 @@ body {
   display: flex;
   align-items: center;
   gap: 28px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(245, 247, 251, 0.1);
+  border: 1px solid rgba(245, 247, 251, 0.22);
+  flex-shrink: 0;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(245, 247, 251, 0.78);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.lang-btn:hover {
+  color: #ffffff;
+}
+
+.lang-btn.is-active {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.site-header.is-light.is-scrolled .lang-switch {
+  background: rgba(17, 19, 26, 0.06);
+  border-color: var(--rule);
+}
+
+.site-header.is-light.is-scrolled .lang-btn {
+  color: var(--ink-muted);
+}
+
+.site-header.is-light.is-scrolled .lang-btn:hover {
+  color: var(--ink);
+}
+
+.site-header.is-light.is-scrolled .lang-btn.is-active {
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .site-nav a {
@@ -704,15 +757,22 @@ p:last-child {
 @media (max-width: 680px) {
   .header-inner {
     flex-wrap: wrap;
-    row-gap: 6px;
+    row-gap: 8px;
+    column-gap: 12px;
     padding: 12px 20px;
   }
 
   .brand {
     font-size: 1.0625rem;
+    order: 1;
+  }
+
+  .lang-switch {
+    order: 2;
   }
 
   .site-nav {
+    order: 3;
     width: 100%;
     gap: 20px;
   }

@@ -1,6 +1,180 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ---------- 0. Full EN / IT Localization ----------
+  const TRANSLATIONS = {
+    en: {
+      "meta.description": "Felice Colucci, Computer Engineering student at Federico II and Apple Developer Academy learner in Naples building playful native apps.",
+      "aria.nav": "Primary",
+      "aria.lang": "Language selector",
+      "aria.lisseCanvas": "Interactive Lisse cursor physics playground",
+      "aria.lisseTabs": "Lisse cursor material",
+      "aria.snowCanvas": "Interactive Snowball physics tilt arena",
+      "nav.projects": "Projects",
+      "nav.story": "Story",
+      "nav.contact": "Contact",
+      "hero.line1": "Playful software",
+      "hero.line2": "built in Naples.",
+      "hero.copy": "I'm Felice Colucci, a Computer Engineering student at Federico II and Apple Developer Academy learner crafting tactile apps inspired by great games.",
+      "hero.cta": "Explore my projects",
+      "projects.heading": "Projects",
+      "projects.intro": "Native Swift software built to feel responsive under your hands. Try both playgrounds directly below.",
+      "lisse.canvasPrompt": "Move and click to feel the spring",
+      "lisse.mat.glass": "Glass",
+      "lisse.mat.metal": "Metal",
+      "lisse.mat.clay": "Clay",
+      "lisse.meta": "macOS 26+ · Open source · v1.0.1",
+      "lisse.desc": "An elastic, Liquid Glass cursor for macOS written natively in Swift. Ninety-six aligned contour vertices melt smoothly between pointer, hand, text, and window resize states, pausing automatically at 0% CPU when still.",
+      "lisse.cta": "Download for macOS",
+      "lisse.source": "View source on GitHub",
+      "snowball.meta": "iOS · App Store",
+      "snowball.desc": "A minimalist physics puzzle built around your iPhone's gyroscope and microphone. Roll, grow, melt, jump, and blow your way across handcrafted snowy courses.",
+      "snowball.cta": "Download on the App Store",
+      "snowball.more": "Learn more",
+      "snowball.support": "Support",
+      "snowball.caption": "Move across the ice to roll the snowball",
+      "story.heading": "Beyond the code",
+      "story.intro": "Good software borrows its energy from everything outside the IDE: the worlds you explore, the stories that linger, and the places that push you out of your comfort zone.",
+      "story.c1.title": "Two classrooms, one obsession",
+      "story.c1.meta": "Naples · Federico II & Apple Developer Academy",
+      "story.c1.body": "I study Computer Engineering at Università degli Studi di Napoli Federico II while training at the Apple Developer Academy. One gives me the systems thinking behind low-level performance; the other pushes me to ship native Swift apps with care.",
+      "story.c2.title": "Discovery, feel, and coherence",
+      "story.c2.meta": "Zelda · Bloodborne · Persona · The Last of Us Part II",
+      "story.c2.body": "Video games shape how I think about interaction. I love the quiet thrill of exploration in Zelda, Bloodborne, and soulslikes, the tight ludonarrative coherence of The Last of Us Part II, and how Persona turns even a menu transition into a bold visual statement.",
+      "story.c3.title": "Stories that stay with you",
+      "story.c3.meta": "Vinland Saga · JoJo · Attack on Titan · Evangelion",
+      "story.c3.body": "Outside games, anime and manga are a huge part of my visual and narrative diet. I gravitate toward works with unmistakable identity and emotional weight: from the slow redemption of Vinland Saga and the psychological tension of Evangelion and Attack on Titan to the fearless style of JoJo.",
+      "story.c4.title": "A year in South Africa",
+      "story.c4.meta": "Cape Town · Salamanca · Lisbon",
+      "story.c4.body": "In 2023 an Intercultura scholarship took me to Cape Town for a full exchange year, followed by study and work stints in Spain and Portugal. Living far from home taught me to adapt fast, stay curious, and look at familiar problems from a different angle.",
+      "contact.heading": "Let's make something worth playing with.",
+      "contact.copy": "Always happy to talk about Swift, macOS and iOS engineering, internships, or your favorite soulslike boss.",
+      "contact.copyBtn": "Copy felicolux@gmail.com",
+      "contact.copied": "Copied felicolux@gmail.com",
+      "contact.mail": "Open mail app",
+      "footer.copy": "© 2027 Felice Colucci · Naples, Italy",
+      "footer.top": "Back to top"
+    },
+    it: {
+      "meta.description": "Felice Colucci, studente di Ingegneria Informatica alla Federico II e learner all'Apple Developer Academy di Napoli. Sviluppo app native e giocose.",
+      "aria.nav": "Navigazione principale",
+      "aria.lang": "Selettore lingua",
+      "aria.lisseCanvas": "Area interattiva per provare la fisica del cursore Lisse",
+      "aria.lisseTabs": "Materiale del cursore Lisse",
+      "aria.snowCanvas": "Arena fisica interattiva di Snowball",
+      "nav.projects": "Progetti",
+      "nav.story": "Storia",
+      "nav.contact": "Contatti",
+      "hero.line1": "Software giocoso",
+      "hero.line2": "nato a Napoli.",
+      "hero.copy": "Sono Felice Colucci, studente di Ingegneria Informatica alla Federico II e learner all'Apple Developer Academy: creo app native ispirate ai grandi videogiochi.",
+      "hero.cta": "Scopri i progetti",
+      "projects.heading": "Progetti",
+      "projects.intro": "Software nativo in Swift pensato per reagire bene sotto le mani. Prova entrambi i playground direttamente qui sotto.",
+      "lisse.canvasPrompt": "Muovi e clicca per sentire la molla",
+      "lisse.mat.glass": "Vetro",
+      "lisse.mat.metal": "Metallo",
+      "lisse.mat.clay": "Argilla",
+      "lisse.meta": "macOS 26+ · Open source · v1.0.1",
+      "lisse.desc": "Un cursore elastico in Liquid Glass per macOS scritto nativamente in Swift. Novantasei vertici allineati fondono in modo fluido puntatore, mano, testo e ridimensionamento finestre, scendendo automaticamente allo 0% di CPU da fermo.",
+      "lisse.cta": "Scarica per macOS",
+      "lisse.source": "Codice su GitHub",
+      "snowball.meta": "iOS · App Store",
+      "snowball.desc": "Un puzzle fisico minimalista costruito attorno al giroscopio e al microfono dell'iPhone. Rotola, cresci, sciogliti, salta e soffia lungo percorsi innevati curati a mano.",
+      "snowball.cta": "Scarica su App Store",
+      "snowball.more": "Scopri di più",
+      "snowball.support": "Supporto",
+      "snowball.caption": "Muoviti sul ghiaccio per far rotolare la palla",
+      "story.heading": "Oltre il codice",
+      "story.intro": "Il buon software prende energia da tutto ciò che vive fuori dall'IDE: i mondi che esplori, le storie che restano addosso e i luoghi che ti spingono oltre la tua zona di comfort.",
+      "story.c1.title": "Due aule, una stessa ossessione",
+      "story.c1.meta": "Napoli · Federico II e Apple Developer Academy",
+      "story.c1.body": "Studio Ingegneria Informatica all'Università degli Studi di Napoli Federico II mentre mi formo all'Apple Developer Academy. Una mi dà il rigore di sistema dietro le prestazioni a basso livello; l'altra mi spinge a curare e pubblicare app native in Swift.",
+      "story.c2.title": "Scoperta, game feel e coerenza",
+      "story.c2.meta": "Zelda · Bloodborne · Persona · The Last of Us Part II",
+      "story.c2.body": "I videogiochi guidano il mio modo di pensare l'interazione. Amo il senso di esplorazione e scoperta di Zelda, Bloodborne e dei soulslike, la forte coerenza ludo-narrativa di The Last of Us Part II e il modo in cui Persona trasforma anche una transizione di menu in una scelta di stile.",
+      "story.c3.title": "Storie che restano addosso",
+      "story.c3.meta": "Vinland Saga · JoJo · Attack on Titan · Evangelion",
+      "story.c3.body": "Oltre ai giochi, anime e manga nutrono molto il mio gusto visivo e narrativo. Mi attirano le opere con un'identità netta e un peso emotivo vero: dal percorso di redenzione di Vinland Saga e la tensione psicologica di Evangelion e Attack on Titan allo stile spavaldo di JoJo.",
+      "story.c4.title": "Un anno in Sudafrica",
+      "story.c4.meta": "Città del Capo · Salamanca · Lisbona",
+      "story.c4.body": "Nel 2023 una borsa di studio Intercultura mi ha portato a Città del Capo per un intero anno di scambio, seguito da esperienze di studio e lavoro in Spagna e Portogallo. Vivere lontano da casa mi ha insegnato ad adattarmi in fretta, restare curioso e guardare i problemi da un'altra prospettiva.",
+      "contact.heading": "Creiamo qualcosa con cui valga la pena giocare.",
+      "contact.copy": "Sempre felice di parlare di Swift, sviluppo macOS e iOS, stage o del tuo boss preferito nei soulslike.",
+      "contact.copyBtn": "Copia felicolux@gmail.com",
+      "contact.copied": "Copiato felicolux@gmail.com",
+      "contact.mail": "Apri app mail",
+      "footer.copy": "© 2027 Felice Colucci · Napoli, Italia",
+      "footer.top": "Torna su"
+    }
+  };
+
+  let currentLang = "en";
+  let redrawLisseCanvas = null;
+
+  function t(key) {
+    return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || "";
+  }
+
+  function applyLanguage(lang, persist = true) {
+    currentLang = lang === "it" ? "it" : "en";
+    document.documentElement.lang = currentLang;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+
+    const primaryNav = document.getElementById("primaryNav");
+    if (primaryNav) primaryNav.setAttribute("aria-label", t("aria.nav"));
+    const langSwitch = document.querySelector(".lang-switch");
+    if (langSwitch) langSwitch.setAttribute("aria-label", t("aria.lang"));
+    const lisseCanvasEl = document.getElementById("lisseCanvas");
+    if (lisseCanvasEl) lisseCanvasEl.setAttribute("aria-label", t("aria.lisseCanvas"));
+    const lisseTabsEl = document.getElementById("lisseMaterialTabs");
+    if (lisseTabsEl) lisseTabsEl.setAttribute("aria-label", t("aria.lisseTabs"));
+    const snowCanvasEl = document.getElementById("snowCanvas");
+    if (snowCanvasEl) snowCanvasEl.setAttribute("aria-label", t("aria.snowCanvas"));
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.dataset.lang === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    if (typeof redrawLisseCanvas === "function") {
+      redrawLisseCanvas();
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem("felicolux_lang", currentLang);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang || "en", true);
+    });
+  });
+
+  // Restore saved preference (defaults to EN)
+  try {
+    const saved = localStorage.getItem("felicolux_lang");
+    if (saved === "it" || saved === "en") {
+      currentLang = saved;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
   // ---------- 1. Scroll progress, adaptive header surface, hero parallax & story rail ----------
   const scrollMeter = document.getElementById("scrollMeter");
   const siteHeader = document.getElementById("siteHeader");
@@ -263,7 +437,7 @@
       ctx.fillStyle = "#141824";
       ctx.fillRect(0, 0, w, h);
 
-      const tileW = Math.min(w * 0.62, 340);
+      const tileW = Math.min(w * (w < 480 ? 0.84 : 0.62), 340);
       const tileH = Math.min(h * 0.44, 152);
       const tileX = (w - tileW) * 0.5;
       const tileY = (h - tileH) * 0.42;
@@ -288,10 +462,10 @@
       }
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = '700 15px "DM Sans", sans-serif';
+      ctx.font = `700 ${w < 420 ? 13 : 15}px "DM Sans", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("Move and click to feel the spring", tileX + tileW / 2, tileY + tileH / 2);
+      ctx.fillText(t("lisse.canvasPrompt"), tileX + tileW / 2, tileY + tileH / 2);
       ctx.restore();
 
       // Click ripples
@@ -446,6 +620,7 @@
       });
     });
 
+    redrawLisseCanvas = drawLisse;
     window.addEventListener("resize", resizeLisse);
     resizeLisse();
   }
@@ -571,17 +746,22 @@
   const copyBtn = document.getElementById("copyEmailBtn");
   const copyLabel = document.getElementById("copyEmailLabel");
   if (copyBtn) {
+    let copyTimer = null;
     copyBtn.addEventListener("click", async () => {
       const email = copyBtn.dataset.email || "felicolux@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        if (copyLabel) copyLabel.textContent = "Copied felicolux@gmail.com";
-        setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = `Copy ${email}`;
+        if (copyLabel) copyLabel.textContent = t("contact.copied");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = t("contact.copyBtn");
         }, 2200);
       } catch {
         window.location.href = `mailto:${email}`;
       }
     });
   }
+
+  // Apply initial language after canvases are initialized
+  applyLanguage(currentLang, false);
 })();
