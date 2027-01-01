@@ -9,7 +9,6 @@
       "aria.lang": "Language selector",
       "aria.lisseTabs": "Lisse cursor material",
       "aria.lisseShapes": "Lisse cursor state",
-      "intro.hint": "Click or tap to break the seal",
       "nav.projects": "Projects",
       "nav.skills": "Skills",
       "nav.story": "Story",
@@ -94,7 +93,6 @@
       "aria.lang": "Selettore lingua",
       "aria.lisseTabs": "Materiale del cursore Lisse",
       "aria.lisseShapes": "Stato del cursore Lisse",
-      "intro.hint": "Clicca o tocca per rompere il sigillo",
       "nav.projects": "Progetti",
       "nav.skills": "Skills",
       "nav.story": "Chi sono",
@@ -352,41 +350,740 @@
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || "";
   }
 
-  // ---------- 0.5 Calling Card Intro (Dagger Strike + Slash Reveal) ----------
+  // ---------- 0.5 Calling Card Intro: 4-Phase Cinematic Strike -> Tension Pause -> Fracture -> Full-Screen Shatter ----------
   const ccIntro = document.getElementById("callingCardIntro");
   const ccStageBtn = document.getElementById("ccStageBtn");
+  const ccCardWrap = document.getElementById("ccCardWrap");
+  const ccCardImg = document.getElementById("ccCardImg");
   const ccDaggerWrap = document.getElementById("ccDaggerWrap");
+  const ccDaggerImg = document.getElementById("ccDaggerImg");
+  const ccShatterCanvas = document.getElementById("ccShatterCanvas");
   const replayIntroBtn = document.getElementById("replayIntroBtn");
-  let introDismissed = false;
+
+  // Exact measured pixel tip of assets/images/intro-dagger.png (760x760 -> tip at 108, 654)
+  const DAGGER_TIP_U = 0.1421;
+  const DAGGER_TIP_V = 0.8605;
+  // Exact unit direction vector of the blade (pointing down-left)
+  const BLADE_DIR_X = -0.7045;
+  const BLADE_DIR_Y = 0.7097;
+
+  let introState = "idle"; // "idle" | "animating" | "gone"
+  let shatterRaf = null;
 
   function dismissIntroImmediately() {
-    introDismissed = true;
+    if (shatterRaf) {
+      cancelAnimationFrame(shatterRaf);
+      shatterRaf = null;
+    }
+    introState = "gone";
     document.body.classList.remove("intro-locked");
-    if (ccIntro) ccIntro.classList.add("is-gone");
-  }
-
-  function triggerCallingCardStrike() {
-    if (!ccIntro || introDismissed) return;
-    introDismissed = true;
-    ccIntro.classList.add("is-piercing");
-
-    setTimeout(() => {
-      triggerSlashWipe();
-    }, 220);
-
-    setTimeout(() => {
+    if (ccIntro) {
+      ccIntro.classList.remove("is-animating");
       ccIntro.classList.add("is-gone");
-      ccIntro.classList.remove("is-piercing");
-      document.body.classList.remove("intro-locked");
-    }, 390);
+    }
+    if (ccShatterCanvas) {
+      const ctx = ccShatterCanvas.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, ccShatterCanvas.width, ccShatterCanvas.height);
+    }
   }
 
   function openCallingCardIntro() {
     if (!ccIntro) return;
-    introDismissed = false;
+    if (shatterRaf) {
+      cancelAnimationFrame(shatterRaf);
+      shatterRaf = null;
+    }
+    introState = "idle";
     window.scrollTo({ top: 0, behavior: "instant" });
-    ccIntro.classList.remove("is-gone", "is-piercing");
+    if (ccDaggerWrap) {
+      ccDaggerWrap.style.marginRight = "";
+      ccDaggerWrap.style.marginTop = "";
+    }
+    ccIntro.classList.remove("is-gone", "is-animating");
     document.body.classList.add("intro-locked");
+  }
+
+  // Deterministic pseudo-random helper so jagged shards look sharp & artistic every time
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  // Draw the exact Calling Card (image + white frame + shadow + ransom FELICE COLUCCI) onto a canvas context
+  function drawCallingCardGraphic(ctx, cardCx, cardCy, cardW, cardH, cardAngleRad, recoilX, recoilY, scale) {
+    ctx.save();
+    ctx.translate(cardCx + recoilX, cardCy + recoilY);
+    ctx.rotate(cardAngleRad);
+    ctx.scale(scale, scale);
+
+    const hw = cardW * 0.5;
+    const hh = cardH * 0.5;
+
+    // Hard Persona 5 black offset shadow
+    ctx.fillStyle = "rgba(0, 0, 0, 0.88)";
+    ctx.fillRect(-hw - 18, -hh + 24, cardW + 8, cardH + 8);
+
+    // Crisp 4px white paper cutout frame
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-hw - 4, -hh - 4, cardW + 8, cardH + 8);
+
+    // Calling card artwork
+    if (ccCardImg && ccCardImg.complete && ccCardImg.naturalWidth > 0) {
+      ctx.drawImage(ccCardImg, -hw, -hh, cardW, cardH);
+    } else {
+      ctx.fillStyle = "#e60012";
+      ctx.fillRect(-hw, -hh, cardW, cardH);
+    }
+
+    // Matching ransom-cutout FEL[I]CE COL[U]CCI motto along bottom edge
+    const fontSize = Math.max(20, Math.min(cardW * 0.072, 38));
+    ctx.save();
+    ctx.translate(0, hh * 0.72);
+    ctx.rotate(-0.044);
+    ctx.font = `400 ${fontSize}px "Anton", Impact, sans-serif`;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+
+    const tokens = [
+      { text: "FEL", type: "plain" },
+      { text: "I", type: "whiteBox" },
+      { text: "CE", type: "plain" },
+      { text: " ", type: "space" },
+      { text: "COL", type: "plain" },
+      { text: "U", type: "blackBox" },
+      { text: "CCI", type: "plain" }
+    ];
+
+    let totalW = 0;
+    const widths = tokens.map((tk) => {
+      if (tk.type === "space") return fontSize * 0.36;
+      const m = ctx.measureText(tk.text).width;
+      return tk.type === "plain" ? m : m + fontSize * 0.32;
+    });
+    for (const wv of widths) totalW += wv;
+
+    let cursorX = -totalW * 0.5;
+    tokens.forEach((tk, idx) => {
+      const wv = widths[idx];
+      if (tk.type === "plain") {
+        ctx.fillStyle = "#000000";
+        ctx.fillText(tk.text, cursorX + 3.5, 3.5);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(tk.text, cursorX, 0);
+      } else if (tk.type === "whiteBox" || tk.type === "blackBox") {
+        ctx.save();
+        ctx.translate(cursorX + wv * 0.5, tk.type === "whiteBox" ? -2 : 1);
+        ctx.rotate(tk.type === "whiteBox" ? -0.14 : 0.12);
+        const bh = fontSize * 1.06;
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(-wv * 0.5 + 3, -bh * 0.5 + 3, wv, bh);
+        ctx.fillStyle = tk.type === "whiteBox" ? "#ffffff" : "#0a0a0c";
+        ctx.fillRect(-wv * 0.5, -bh * 0.5, wv, bh);
+        ctx.strokeStyle = tk.type === "whiteBox" ? "#0a0a0c" : "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-wv * 0.5, -bh * 0.5, wv, bh);
+        ctx.fillStyle = tk.type === "whiteBox" ? "#0a0a0c" : "#ffffff";
+        ctx.textAlign = "center";
+        ctx.fillText(tk.text, 0, 1);
+        ctx.restore();
+      }
+      cursorX += wv;
+    });
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // Draw the dark radial Persona 5 intro backdrop onto a canvas context
+  function drawIntroBackdrop(ctx, W, H) {
+    ctx.fillStyle = "#0a0a0c";
+    ctx.fillRect(0, 0, W, H);
+
+    const maxR = Math.hypot(W, H) * 0.62;
+    const radGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, maxR);
+    radGrad.addColorStop(0, "rgba(168, 0, 14, 0.34)");
+    radGrad.addColorStop(0.62, "rgba(10, 10, 12, 0.98)");
+    radGrad.addColorStop(1, "rgba(10, 10, 12, 1)");
+    ctx.fillStyle = radGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Persona conic speed wedges matching .cc-intro-bg
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.026)";
+    const rayR = Math.hypot(W, H);
+    const slices = 13;
+    for (let i = 0; i < slices; i++) {
+      const a0 = (i / slices) * Math.PI * 2;
+      const a1 = a0 + (Math.PI / slices);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, rayR, a0, a1);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Build jagged irregular Persona-5 fracture web & polygonal shards radiating EXACTLY from (ox, oy)
+  function buildShatterMesh(W, H, ox, oy, cardW) {
+    const rng = makeRng(0x50354343);
+    const maxDist = Math.max(
+      Math.hypot(ox, oy),
+      Math.hypot(W - ox, oy),
+      Math.hypot(ox, H - oy),
+      Math.hypot(W - ox, H - oy)
+    ) + 90;
+
+    // Spokes radiating outward with irregular angular spacing
+    const spokeCount = W < 640 ? 12 : 16;
+    const baseAngles = [];
+    for (let i = 0; i < spokeCount; i++) {
+      const jitter = (rng() - 0.5) * ((Math.PI * 2) / spokeCount) * 0.52;
+      baseAngles.push((i / spokeCount) * Math.PI * 2 + jitter);
+    }
+    baseAngles.sort((a, b) => a - b);
+
+    // Concentric irregular rings: dense tiny shards near blade impact, huge dramatic chunks toward viewport edges
+    const rScale = Math.min(cardW, W) * 0.12;
+    const ringRadii = [
+      Math.max(26, rScale * 0.65),
+      Math.max(66, rScale * 1.65),
+      Math.max(132, rScale * 3.15),
+      Math.max(230, rScale * 5.0),
+      Math.max(390, maxDist * 0.58),
+      Math.max(620, maxDist * 0.84),
+      maxDist * 1.15
+    ];
+
+    // Generate perturbed vertices for each ring
+    const ringPts = ringRadii.map((baseR, rIdx) => {
+      return baseAngles.map((baseA) => {
+        const aJit = (rng() - 0.5) * (rIdx === 0 ? 0.28 : 0.22);
+        const rJit = 1 + (rng() - 0.5) * (rIdx < 3 ? 0.42 : 0.34);
+        const r = baseR * rJit;
+        const a = baseA + aJit;
+        return { x: ox + Math.cos(a) * r, y: oy + Math.sin(a) * r };
+      });
+    });
+
+    const shards = [];
+    const crackSegments = []; // { x1, y1, x2, y2, distNorm, width }
+
+    function addShard(pts, ringIdx) {
+      let cx = 0, cy = 0;
+      for (const p of pts) { cx += p.x; cy += p.y; }
+      cx /= pts.length;
+      cy /= pts.length;
+
+      const dx = cx - ox;
+      const dy = cy - oy;
+      const dist = Math.hypot(dx, dy);
+      const distNorm = Math.min(dist / maxDist, 1);
+      const dirX = dist > 1 ? dx / dist : (rng() - 0.5);
+      const dirY = dist > 1 ? dy / dist : (rng() - 0.5);
+
+      // Organic distance-driven release timing (center fractures first, spreads irregularly outward)
+      const jitter = (rng() - 0.42) * 0.14;
+      const startNorm = Math.max(0, Math.pow(distNorm, 0.78) * 0.72 + jitter);
+
+      // Speed & tumble scaled for crisp, physical paper/glass Persona 5 feel
+      const impulse = (140 + rng() * 210) * (1.25 - distNorm * 0.55);
+      shards.push({
+        pts,
+        cx,
+        cy,
+        distNorm,
+        ringIdx,
+        startNorm,
+        vx: dirX * impulse + (rng() - 0.5) * 90,
+        vy: dirY * impulse - (40 + rng() * 90),
+        gravity: 540 + rng() * 380,
+        rotSpeed: (rng() - 0.5) * 5.6,
+        rimColor: rng() > 0.38 ? "#ffffff" : "#e60012",
+        duration: 0.42 + rng() * 0.24
+      });
+    }
+
+    // Ring 0: triangular splinters directly touching the exact blade puncture point (ox, oy)
+    for (let i = 0; i < spokeCount; i++) {
+      const next = (i + 1) % spokeCount;
+      const p1 = ringPts[0][i];
+      const p2 = ringPts[0][next];
+      addShard([{ x: ox, y: oy }, p1, p2], 0);
+      crackSegments.push({ x1: ox, y1: oy, x2: p1.x, y2: p1.y, distNorm: 0.02, width: 3.4 });
+      crackSegments.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, distNorm: 0.07, width: 2.2 });
+    }
+
+    // Outer rings: irregular quads & diagonal-split triangles for true comic jaggedness
+    for (let r = 0; r < ringPts.length - 1; r++) {
+      const inner = ringPts[r];
+      const outer = ringPts[r + 1];
+      const ringDistNorm = Math.min(ringRadii[r] / maxDist, 1);
+
+      for (let i = 0; i < spokeCount; i++) {
+        const next = (i + 1) % spokeCount;
+        const a = inner[i];
+        const b = inner[next];
+        const c = outer[next];
+        const d = outer[i];
+
+        // Radial crack spoke + cross-crack edge
+        crackSegments.push({
+          x1: a.x, y1: a.y, x2: d.x, y2: d.y,
+          distNorm: ringDistNorm,
+          width: Math.max(1.6, 3.4 - r * 0.32)
+        });
+        crackSegments.push({
+          x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+          distNorm: ringDistNorm + 0.04,
+          width: Math.max(1.3, 2.5 - r * 0.24)
+        });
+
+        // Split ~45% of quads diagonally into sharp asymmetric triangular shards
+        if (rng() < 0.45 && r < 4) {
+          addShard([a, b, c], r + 1);
+          addShard([a, c, d], r + 1);
+          crackSegments.push({
+            x1: a.x, y1: a.y, x2: c.x, y2: c.y,
+            distNorm: ringDistNorm + 0.06,
+            width: 1.8
+          });
+        } else {
+          addShard([a, b, c, d], r + 1);
+        }
+      }
+    }
+
+    return { shards, crackSegments, maxDist };
+  }
+
+  // Draw the inked comic dagger positioned so its exact blade tip sits at (tipX, tipY)
+  // If penetratePx > 0, clips the blade tip cleanly along the diagonal slit at (impactX, impactY)!
+  function drawDaggerAtTip(ctx, tipX, tipY, daggerSize, extraRotRad, shadowLift, penetrateClip) {
+    if (!ccDaggerImg || !ccDaggerImg.complete || ccDaggerImg.naturalWidth === 0) return;
+    ctx.save();
+
+    if (penetrateClip) {
+      // Clip half-plane ABOVE-RIGHT of the puncture slit so the embedded blade tip visually enters the card!
+      const { ix, iy, cardAngle } = penetrateClip;
+      ctx.save();
+      ctx.translate(ix, iy);
+      ctx.rotate(cardAngle);
+      ctx.beginPath();
+      // Keep everything above y = +2 (surface slit line), hiding the tip that has plunged beneath the paper
+      ctx.rect(-2000, -2000, 4000, 2002);
+      ctx.clip();
+      ctx.rotate(-cardAngle);
+      ctx.translate(-ix, -iy);
+    }
+
+    ctx.translate(tipX, tipY);
+    ctx.rotate(extraRotRad);
+
+    // Dynamic contact shadow tightens as the dagger approaches the card surface
+    ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+    ctx.shadowBlur = 4 + shadowLift * 14;
+    ctx.shadowOffsetX = -6 - shadowLift * 12;
+    ctx.shadowOffsetY = 8 + shadowLift * 16;
+
+    const drawX = -DAGGER_TIP_U * daggerSize;
+    const drawY = -DAGGER_TIP_V * daggerSize;
+    ctx.drawImage(ccDaggerImg, drawX, drawY, daggerSize, daggerSize);
+
+    if (penetrateClip) {
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function startCallingCardSequence() {
+    if (!ccIntro || !ccShatterCanvas || !ccCardWrap || !ccDaggerWrap || introState !== "idle") return;
+    introState = "animating";
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // 1. Measure EXACT live DOM coordinates + exact current hover angle/scale for 0.0px handoff!
+    const cardRect = ccCardWrap.getBoundingClientRect();
+    const cardW = ccCardWrap.offsetWidth;
+    const cardH = ccCardWrap.offsetHeight;
+    const cardCx = cardRect.left + cardRect.width * 0.5;
+    const cardCy = cardRect.top + cardRect.height * 0.5;
+    let cardAngle = -6 * (Math.PI / 180);
+    let baseCardScale = 1;
+    const cardTransformStr = window.getComputedStyle(ccCardWrap).transform;
+    if (cardTransformStr && cardTransformStr.startsWith("matrix(")) {
+      const nums = cardTransformStr.slice(7, -1).split(",").map(Number);
+      if (nums.length >= 4 && nums.every(Number.isFinite)) {
+        cardAngle = Math.atan2(nums[1], nums[0]);
+        baseCardScale = Math.hypot(nums[0], nums[1]);
+      }
+    }
+
+    const daggerRect = ccDaggerWrap.getBoundingClientRect();
+    const daggerSize = ccDaggerWrap.offsetWidth;
+    // Exact current screen coordinates of the dagger's razor blade tip (accounts for live hover transform!)
+    const startTipX = daggerRect.left + daggerRect.width * DAGGER_TIP_U;
+    const startTipY = daggerRect.top + daggerRect.height * DAGGER_TIP_V;
+
+    // Exact target impact point ON the Calling Card (dynamically proportional to card size!)
+    const impactX = cardCx + cardW * baseCardScale * 0.06;
+    const impactY = cardCy + cardH * baseCardScale * 0.02;
+
+    // Penetration depth into the surface slit (proportional to dagger size)
+    const penetratePx = Math.max(14, daggerSize * 0.078);
+    const embeddedTipX = impactX + BLADE_DIR_X * penetratePx;
+    const embeddedTipY = impactY + BLADE_DIR_Y * penetratePx;
+
+    // Wind-up pull-back position along reverse blade axis (heavy anticipation!)
+    const windupDist = Math.max(38, daggerSize * 0.2);
+    const windupTipX = startTipX - BLADE_DIR_X * windupDist;
+    const windupTipY = startTipY - BLADE_DIR_Y * windupDist;
+
+    // 2. Configure full-viewport shatter canvas
+    ccShatterCanvas.width = Math.round(W * dpr);
+    ccShatterCanvas.height = Math.round(H * dpr);
+    const ctx = ccShatterCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // 3. Pre-render the static scene (backdrop + Calling Card + puncture slit) for Phase 3 & 4 shards
+    const sceneCanvas = document.createElement("canvas");
+    sceneCanvas.width = Math.round(W * dpr);
+    sceneCanvas.height = Math.round(H * dpr);
+    const sCtx = sceneCanvas.getContext("2d");
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawIntroBackdrop(sCtx, W, H);
+    drawCallingCardGraphic(sCtx, cardCx, cardCy, cardW, cardH, cardAngle, 0, 0, baseCardScale);
+
+    // Bake the puncture slit right at (impactX, impactY) into the scene snapshot so shards carry the torn hole
+    sCtx.save();
+    sCtx.translate(impactX, impactY);
+    sCtx.rotate(cardAngle);
+    sCtx.fillStyle = "#0a0a0c";
+    sCtx.beginPath();
+    sCtx.ellipse(0, 0, Math.max(14, daggerSize * 0.065), 4.5, -0.15, 0, Math.PI * 2);
+    sCtx.fill();
+    sCtx.strokeStyle = "#e60012";
+    sCtx.lineWidth = 2;
+    sCtx.stroke();
+    sCtx.restore();
+
+    // 4. Generate irregular Persona 5 fracture mesh centered EXACTLY on (impactX, impactY)
+    const { shards, crackSegments } = buildShatterMesh(W, H, impactX, impactY, cardW);
+
+    // Pre-generate 6 tiny impact micro-cracks right around (impactX, impactY) for Phase 1–2
+    const microRng = makeRng(0x1337BEEF);
+    const microCracks = [];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + (microRng() - 0.5) * 0.4;
+      const len1 = 18 + microRng() * 28;
+      const len2 = len1 + 20 + microRng() * 42;
+      const a2 = a + (microRng() - 0.5) * 0.45;
+      microCracks.push({
+        x1: impactX + Math.cos(a) * len1,
+        y1: impactY + Math.sin(a) * len1,
+        x2: impactX + Math.cos(a2) * len2,
+        y2: impactY + Math.sin(a2) * len2
+      });
+    }
+
+    // 5. Seamless DOM -> Canvas handoff on the exact same frame
+    ccIntro.classList.add("is-animating");
+
+    // Cinematic 4-phase timeline (ms)
+    const T_WINDUP_END = 180;      // 0..180ms: Heavy pull-back anticipation
+    const T_IMPACT = 340;          // 180..340ms: Fast decisive plunge to exact (impactX, impactY)
+    const T_RECOIL_END = 480;      // 340..480ms: Physical card compression & vibration
+    const T_PAUSE_END = 1230;      // 480..1230ms: 750ms cinematic tension pause with blade impaled!
+    const T_CRACK_WAVE = 1650;     // 1230..1650ms: Jagged fractures race from blade tip across card & screen
+    const T_SHATTER_END = 3050;    // 1380..3050ms: Progressive shard crumbling reveals live homepage behind!
+
+    const startTime = performance.now();
+
+    function drawPunctureSlit(c, alpha) {
+      c.save();
+      c.globalAlpha = alpha;
+      c.translate(impactX, impactY);
+      c.rotate(cardAngle);
+      c.fillStyle = "#0a0a0c";
+      c.beginPath();
+      c.ellipse(0, 0, Math.max(14, daggerSize * 0.068), 5, -0.12, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 2;
+      c.stroke();
+      c.restore();
+    }
+
+    function drawMicroCracks(c, progress) {
+      if (progress <= 0) return;
+      c.save();
+      c.lineCap = "round";
+      c.lineJoin = "miter";
+      for (const mc of microCracks) {
+        const p1 = Math.min(progress * 1.6, 1);
+        const p2 = Math.max(0, (progress - 0.45) / 0.55);
+
+        const ex1 = impactX + (mc.x1 - impactX) * p1;
+        const ey1 = impactY + (mc.y1 - impactY) * p1;
+        const ex2 = mc.x1 + (mc.x2 - mc.x1) * p2;
+        const ey2 = mc.y1 + (mc.y2 - mc.y1) * p2;
+
+        // Bold Persona Red glow edge
+        c.strokeStyle = "#e60012";
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(impactX, impactY);
+        c.lineTo(ex1, ey1);
+        if (p2 > 0) c.lineTo(ex2, ey2);
+        c.stroke();
+
+        // Razor jet-black core crack + white glint
+        c.strokeStyle = "#0a0a0c";
+        c.lineWidth = 2.6;
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      ctx.clearRect(0, 0, W, H);
+
+      // ================================================================
+      // PHASES 1 & 2: STRIKE + IMPACT RECOIL + 750ms TENSION PAUSE
+      // ================================================================
+      if (elapsed < T_PAUSE_END) {
+        drawIntroBackdrop(ctx, W, H);
+
+        let curTipX = startTipX;
+        let curTipY = startTipY;
+        let extraRot = 0;
+        let shadowLift = 1;
+        let recoilX = 0;
+        let recoilY = 0;
+        let cardScale = baseCardScale;
+        let penetrated = false;
+        let microProgress = 0;
+
+        if (elapsed < T_WINDUP_END) {
+          // Wind-up pull-back with ease-out cubic
+          const u = elapsed / T_WINDUP_END;
+          const ease = 1 - Math.pow(1 - u, 3);
+          curTipX = startTipX + (windupTipX - startTipX) * ease;
+          curTipY = startTipY + (windupTipY - startTipY) * ease;
+          extraRot = 0.13 * ease;
+          shadowLift = 1 + 0.45 * ease;
+        } else if (elapsed < T_IMPACT) {
+          // Heavy decisive strike straight into (embeddedTipX, embeddedTipY)
+          const u = (elapsed - T_WINDUP_END) / (T_IMPACT - T_WINDUP_END);
+          const ease = Math.pow(u, 2.7);
+          curTipX = windupTipX + (embeddedTipX - windupTipX) * ease;
+          curTipY = windupTipY + (embeddedTipY - windupTipY) * ease;
+          extraRot = 0.13 * (1 - ease) - 0.04 * ease;
+          shadowLift = 1.45 * (1 - ease);
+          penetrated = u > 0.86;
+        } else {
+          // Impacted & embedded firmly inside the card!
+          penetrated = true;
+          curTipX = embeddedTipX;
+          curTipY = embeddedTipY;
+          extraRot = -0.04;
+          shadowLift = 0.08;
+
+          if (elapsed < T_RECOIL_END) {
+            // Physical card compression + high-frequency damped recoil along impact axis
+            const u = (elapsed - T_IMPACT) / (T_RECOIL_END - T_IMPACT);
+            const damp = Math.exp(-5.2 * u);
+            const osc = Math.sin(u * Math.PI * 3.5);
+            recoilX = BLADE_DIR_X * 12 * damp * (0.4 + 0.6 * osc);
+            recoilY = BLADE_DIR_Y * 12 * damp * (0.4 + 0.6 * osc);
+            cardScale = baseCardScale * (1 - 0.036 * damp * Math.cos(u * Math.PI * 2));
+            curTipX += recoilX * 0.7;
+            curTipY += recoilY * 0.7;
+            microProgress = 0.25 * Math.min(u * 2, 1);
+          } else {
+            // Phase 2: Dead-still cinematic pause of tension!
+            // Last 420ms of the pause: tension cracks creep outward from the embedded blade
+            const pauseU = (elapsed - T_RECOIL_END) / (T_PAUSE_END - T_RECOIL_END);
+            microProgress = pauseU < 0.45 ? 0.25 : 0.25 + ((pauseU - 0.45) / 0.55) * 0.75;
+          }
+        }
+
+        drawCallingCardGraphic(ctx, cardCx, cardCy, cardW, cardH, cardAngle, recoilX, recoilY, cardScale);
+
+        if (penetrated) {
+          drawPunctureSlit(ctx, 1);
+          drawMicroCracks(ctx, microProgress);
+        }
+
+        drawDaggerAtTip(
+          ctx,
+          curTipX,
+          curTipY,
+          daggerSize,
+          extraRot,
+          shadowLift,
+          penetrated ? { ix: impactX + recoilX, iy: impactY + recoilY, cardAngle } : null
+        );
+
+        shatterRaf = requestAnimationFrame(frame);
+        return;
+      }
+
+      // ================================================================
+      // PHASES 3 & 4: FRACTURE PROPAGATION -> FULL-SCREEN SHARD CRUMBLING
+      // (Homepage underneath is ALREADY LIVE and emerges through every gap!)
+      // ================================================================
+      const shatterElapsed = elapsed - T_PAUSE_END;
+      const shatterTotal = T_SHATTER_END - T_PAUSE_END;
+      const globalProgress = Math.min(shatterElapsed / shatterTotal, 1);
+      const crackWaveRadius = Math.min((elapsed - T_PAUSE_END) / (T_CRACK_WAVE - T_PAUSE_END), 1.15);
+
+      let anyVisibleShard = false;
+
+      // 1. Draw all still-intact shards in ONE single union clip pass (60fps, zero seams!)
+      const intactShards = [];
+      const detachedShards = [];
+
+      for (const sh of shards) {
+        const localT = (globalProgress - sh.startNorm) / sh.duration;
+        if (localT <= 0) {
+          anyVisibleShard = true;
+          intactShards.push(sh);
+        } else if (localT < 1) {
+          detachedShards.push({ sh, localT });
+        }
+      }
+
+      if (intactShards.length > 0) {
+        ctx.save();
+        ctx.beginPath();
+        for (const sh of intactShards) {
+          // Tiny 0.55px outward expansion eliminates sub-pixel antialiasing hairlines between intact neighbors
+          for (let i = 0; i < sh.pts.length; i++) {
+            const p = sh.pts[i];
+            const dx = p.x - sh.cx;
+            const dy = p.y - sh.cy;
+            const d = Math.hypot(dx, dy) || 1;
+            const px = p.x + (dx / d) * 0.55;
+            const py = p.y + (dy / d) * 0.55;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        }
+        ctx.clip();
+        ctx.drawImage(sceneCanvas, 0, 0, W, H);
+        ctx.restore();
+      }
+
+      // 2. Draw glowing Persona 5 fracture lines ONLY across still-intact regions (never floating over empty holes!)
+      if (intactShards.length > 0 && crackWaveRadius > 0 && globalProgress < 0.82) {
+        const crackAlpha = Math.max(0, 1 - Math.max(0, globalProgress - 0.42) / 0.40);
+        ctx.save();
+        ctx.beginPath();
+        for (const sh of intactShards) {
+          ctx.moveTo(sh.pts[0].x, sh.pts[0].y);
+          for (let i = 1; i < sh.pts.length; i++) ctx.lineTo(sh.pts[i].x, sh.pts[i].y);
+          ctx.closePath();
+        }
+        ctx.clip();
+        ctx.globalAlpha = crackAlpha;
+        ctx.lineCap = "round";
+        for (const seg of crackSegments) {
+          if (seg.distNorm > crackWaveRadius) continue;
+          const grow = Math.min(1, (crackWaveRadius - seg.distNorm) / 0.14);
+          const ex = seg.x1 + (seg.x2 - seg.x1) * grow;
+          const ey = seg.y1 + (seg.y2 - seg.y1) * grow;
+
+          // Bold Persona Red fracture aura
+          ctx.strokeStyle = "#e60012";
+          ctx.lineWidth = seg.width + 2.4;
+          ctx.beginPath();
+          ctx.moveTo(seg.x1, seg.y1);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          // Sharp white/black comic ink crack
+          ctx.strokeStyle = seg.distNorm < 0.28 ? "#ffffff" : "#0a0a0c";
+          ctx.lineWidth = seg.width * 0.75;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 3. Draw detached flying shards (crumbling piece by piece with Persona ink rims!)
+      for (const { sh, localT } of detachedShards) {
+        anyVisibleShard = true;
+        const dtSec = localT * 0.92;
+        const tx = sh.vx * dtSec;
+        const ty = sh.vy * dtSec + 0.5 * sh.gravity * dtSec * dtSec;
+        const rot = sh.rotSpeed * dtSec;
+        const sc = Math.max(0.15, 1 - localT * 0.42);
+        const alpha = localT < 0.65 ? 1 : Math.max(0, 1 - (localT - 0.65) / 0.35);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(sh.cx + tx, sh.cy + ty);
+        ctx.rotate(rot);
+        ctx.scale(sc, sc);
+        ctx.translate(-sh.cx, -sh.cy);
+
+        ctx.beginPath();
+        ctx.moveTo(sh.pts[0].x, sh.pts[0].y);
+        for (let i = 1; i < sh.pts.length; i++) ctx.lineTo(sh.pts[i].x, sh.pts[i].y);
+        ctx.closePath();
+
+        // Hard drop shadow under flying fragment
+        ctx.save();
+        ctx.clip();
+        ctx.drawImage(sceneCanvas, 0, 0, W, H);
+        ctx.restore();
+
+        // Sharp Persona 5 fractured paper/glass edge outline
+        ctx.strokeStyle = sh.rimColor;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 4. Impaled dagger detaches and tumbles away right as the center of the card crumbles!
+      const daggerFallT = Math.max(0, (shatterElapsed - 110) / 720);
+      if (daggerFallT < 1) {
+        const dtD = daggerFallT * 0.78;
+        const dTx = BLADE_DIR_X * -75 * dtD;
+        const dTy = -80 * dtD + 0.5 * 980 * dtD * dtD;
+        const dRot = -0.04 - 2.4 * dtD;
+        const dAlpha = daggerFallT < 0.6 ? 1 : Math.max(0, 1 - (daggerFallT - 0.6) / 0.4);
+
+        ctx.save();
+        ctx.globalAlpha = dAlpha;
+        drawDaggerAtTip(
+          ctx,
+          embeddedTipX + dTx,
+          embeddedTipY + dTy,
+          daggerSize,
+          dRot,
+          0.35 + daggerFallT * 0.8,
+          daggerFallT < 0.08 ? { ix: impactX, iy: impactY, cardAngle } : null
+        );
+        ctx.restore();
+      }
+
+      if (anyVisibleShard && elapsed < T_SHATTER_END + 250) {
+        shatterRaf = requestAnimationFrame(frame);
+      } else {
+        dismissIntroImmediately();
+      }
+    }
+
+    shatterRaf = requestAnimationFrame(frame);
   }
 
   // Skip intro automatically for reduced motion or direct deep-link anchors
@@ -395,7 +1092,7 @@
   }
 
   if (ccStageBtn) {
-    ccStageBtn.addEventListener("click", triggerCallingCardStrike);
+    ccStageBtn.addEventListener("click", startCallingCardSequence);
   }
 
   if (replayIntroBtn) {
@@ -405,14 +1102,14 @@
     });
   }
 
-  // Subtle dagger pointer-tracking tension on desktop
+  // Subtle dagger pointer-tracking tension on desktop while idle
   if (ccIntro && ccDaggerWrap && !prefersReduced) {
     ccIntro.addEventListener("pointermove", (e) => {
-      if (introDismissed) return;
-      const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 16;
-      const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 14;
-      ccDaggerWrap.style.marginRight = `${-nx * 0.4}px`;
-      ccDaggerWrap.style.marginTop = `${ny * 0.4}px`;
+      if (introState !== "idle") return;
+      const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 14;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 12;
+      ccDaggerWrap.style.marginRight = `${-nx * 0.45}px`;
+      ccDaggerWrap.style.marginTop = `${ny * 0.45}px`;
     }, { passive: true });
   }
 

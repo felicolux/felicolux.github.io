@@ -49,35 +49,41 @@ body.intro-locked {
 }
 
 /* ==========================================================================
-   0. CALLING CARD INTRO — INTERACTIVE PERSONA 5 ENTRANCE
+   0. CALLING CARD INTRO — CINEMATIC PERSONA 5 SHATTER ENTRANCE
    ========================================================================== */
 .cc-intro {
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: var(--p5-black);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28px;
   overflow: hidden;
-  transition: opacity 280ms var(--ease-snap), visibility 280ms;
 }
 
 .cc-intro.is-gone {
-  opacity: 0;
-  visibility: hidden;
+  display: none;
   pointer-events: none;
 }
 
 .cc-intro-bg {
   position: absolute;
-  inset: -20%;
+  inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, rgba(230, 0, 18, 0.24) 0%, rgba(10, 10, 12, 0.96) 58%),
-    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.025) 0deg 15deg, transparent 15deg 30deg);
+    radial-gradient(circle at 50% 50%, rgba(168, 0, 14, 0.34) 0%, rgba(10, 10, 12, 0.98) 62%),
+    var(--p5-black);
   pointer-events: none;
-  animation: slowPulseSpin 65s linear infinite;
+  z-index: 1;
+}
+
+.cc-intro-bg::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.026) 0deg 14deg, transparent 14deg 28deg);
+  animation: slowPulseSpin 70s linear infinite;
 }
 
 .cc-intro-topbar {
@@ -85,6 +91,7 @@ body.intro-locked {
   top: 22px;
   right: 26px;
   z-index: 5;
+  transition: opacity 200ms ease-out;
 }
 
 .cc-stage-btn {
@@ -95,12 +102,12 @@ body.intro-locked {
   background: transparent;
   padding: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 28px;
+  justify-content: center;
   cursor: pointer;
   color: var(--p5-white);
   outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cc-stage-btn:focus-visible .cc-card-wrap {
@@ -108,30 +115,31 @@ body.intro-locked {
   outline-offset: 8px;
 }
 
+/* Exact 2D angled transform so DOM-to-Canvas handoff is 100% pixel-identical */
 .cc-card-wrap {
   position: relative;
   width: min(560px, 84vw);
   aspect-ratio: 1200 / 780;
-  transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg);
-  box-shadow: -20px 28px 0 rgba(0, 0, 0, 0.85), 0 36px 70px rgba(0, 0, 0, 0.78);
+  transform: rotate(-6deg);
+  box-shadow: -18px 24px 0 rgba(0, 0, 0, 0.88), 0 32px 72px rgba(0, 0, 0, 0.78);
   border: 4px solid var(--p5-white);
   animation: cardSlamIn 560ms var(--ease-snap) both;
   transition: transform 240ms var(--ease-snap), box-shadow 240ms var(--ease-snap);
 }
 
 .cc-stage-btn:hover .cc-card-wrap {
-  transform: perspective(1100px) rotateX(14deg) rotateY(-3deg) rotateZ(-4.5deg) scale(1.025);
-  box-shadow: -24px 34px 0 rgba(0, 0, 0, 0.9), 0 42px 84px rgba(230, 0, 18, 0.34);
+  transform: rotate(-4.2deg) scale(1.035) translateY(-4px);
+  box-shadow: -22px 30px 0 rgba(0, 0, 0, 0.92), 0 0 0 3px rgba(230, 0, 18, 0.55), 0 38px 92px rgba(230, 0, 18, 0.42);
 }
 
 @keyframes cardSlamIn {
   from {
     opacity: 0;
-    transform: perspective(1100px) rotateX(34deg) rotateZ(-14deg) scale(1.22) translateY(-40px);
+    transform: rotate(-14deg) scale(1.18) translateY(-36px);
   }
   to {
     opacity: 1;
-    transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(1);
+    transform: rotate(-6deg) scale(1);
   }
 }
 
@@ -142,12 +150,12 @@ body.intro-locked {
   object-fit: cover;
 }
 
-/* Ransom-cutout motto on Calling Card (like TAKE YOUR HEART) */
+/* Ransom-cutout motto on Calling Card */
 .cc-card-motto {
   position: absolute;
   left: 50%;
   bottom: 9%;
-  transform: translateX(-50%) rotate(-3deg);
+  transform: translateX(-50%) rotate(-2.5deg);
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
@@ -183,82 +191,17 @@ body.intro-locked {
   transform: rotate(7deg) translateY(1px);
 }
 
-/* Subtle pulsing reticle pinpoint where the dagger aims */
-.cc-reticle {
-  position: absolute;
-  left: 49%;
-  top: 52%;
-  width: 34px;
-  height: 34px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.cc-reticle-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 2px rgba(10, 10, 12, 0.8);
-  animation: reticlePulse 1.75s var(--ease-snap) infinite;
-}
-
-.cc-reticle-core {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--p5-white);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px var(--p5-cyan);
-}
-
-@keyframes reticlePulse {
-  0%   { transform: scale(0.65); opacity: 0.95; }
-  70%  { transform: scale(1.95); opacity: 0; }
-  100% { transform: scale(1.95); opacity: 0; }
-}
-
-/* Impact FX on click/tap */
-.cc-impact-burst {
-  position: absolute;
-  left: 49%;
-  top: 52%;
-  width: 240px;
-  height: auto;
-  transform: translate(-50%, -50%) scale(0.15) rotate(-18deg);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.cc-impact-wave {
-  position: absolute;
-  left: 49%;
-  top: 52%;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 5px solid var(--p5-white);
-  transform: translate(-50%, -50%) scale(0.3);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* Inked Comic Dagger Aiming Down-Left at the Card Center */
+/* Inked Comic Dagger Aiming Down-Left at the Card */
 .cc-dagger-wrap {
   position: absolute;
-  top: -15%;
+  top: -22%;
   right: -13%;
-  width: min(330px, 50vw);
+  width: min(325px, 48vw);
   pointer-events: none;
   z-index: 6;
-  transform-origin: 18% 82%;
-  animation: daggerPoise 2.2s ease-in-out infinite;
-  transition: transform 150ms var(--ease-snap);
+  transform-origin: 14.21% 86.05%;
+  animation: daggerPoise 2.4s ease-in-out infinite;
+  transition: transform 200ms var(--ease-snap);
 }
 
 .cc-dagger-img {
@@ -269,92 +212,37 @@ body.intro-locked {
 }
 
 @keyframes daggerPoise {
-  0%, 100% { transform: translate3d(18px, -22px, 0) rotate(2deg); }
-  50%      { transform: translate3d(8px, -11px, 0) rotate(-1deg); }
+  0%, 100% { transform: translate3d(14px, -14px, 0) rotate(1.5deg); }
+  50%      { transform: translate3d(6px, -6px, 0) rotate(-1deg); }
 }
 
+/* Coiled tension on hover: dagger pulls back ready to strike */
 .cc-stage-btn:hover .cc-dagger-wrap {
   animation: none;
-  transform: translate3d(4px, -6px, 0) rotate(-3deg) scale(1.03);
+  transform: translate3d(24px, -24px, 0) rotate(5deg) scale(1.04);
 }
 
-/* STRIKE STATE: Dagger pierces the Calling Card! */
-.cc-intro.is-piercing .cc-dagger-wrap {
-  animation: none;
-  transform: translate3d(-58px, 64px, 0) rotate(-7deg) scale(0.94);
-  transition: transform 130ms cubic-bezier(0.22, 1.35, 0.36, 1);
-}
-
-.cc-intro.is-piercing .cc-card-wrap {
-  animation: cardImpactShake 240ms linear 90ms both;
-}
-
-.cc-intro.is-piercing .cc-impact-burst {
-  animation: burstPop 300ms var(--ease-snap) 95ms forwards;
-}
-
-.cc-intro.is-piercing .cc-impact-wave {
-  animation: waveBoom 340ms var(--ease-snap) 95ms forwards;
-}
-
-.cc-intro.is-piercing .cc-reticle,
-.cc-intro.is-piercing .cc-hint-pill {
+/* Full-viewport seamless canvas layer for Strike -> Pause -> Fracture -> Full-Screen Shatter */
+.cc-shatter-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 10;
   opacity: 0;
-  transition: opacity 100ms ease-out;
 }
 
-@keyframes cardImpactShake {
-  0%   { transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(0.96); }
-  25%  { transform: perspective(1100px) rotateX(21deg) rotateY(-3deg) rotateZ(-4deg) translate(-7px, 5px) scale(0.97); }
-  55%  { transform: perspective(1100px) rotateX(17deg) rotateY(-6deg) rotateZ(-7deg) translate(6px, -4px) scale(0.99); }
-  100% { transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(1); }
+.cc-intro.is-animating .cc-shatter-canvas {
+  opacity: 1;
 }
 
-@keyframes burstPop {
-  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.25) rotate(-18deg); }
-  55%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(8deg); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(14deg); }
-}
-
-@keyframes waveBoom {
-  0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(5.2); }
-}
-
-/* Subtle Understated Hint Tag Below Calling Card */
-.cc-hint-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 16px;
-  background: rgba(10, 10, 12, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
-  transform: skewX(-12deg);
-  transition: border-color 160ms var(--ease-snap), color 160ms var(--ease-snap);
-}
-
-.cc-stage-btn:hover .cc-hint-pill {
-  border-color: var(--p5-white);
-  color: var(--p5-white);
-}
-
-.cc-hint-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--p5-red);
-  transform: rotate(45deg);
-  animation: hintBlink 1.5s ease-in-out infinite;
-}
-
-@keyframes hintBlink {
-  0%, 100% { opacity: 0.35; transform: rotate(45deg) scale(0.85); }
-  50%      { opacity: 1; transform: rotate(45deg) scale(1.18); }
+.cc-intro.is-animating .cc-intro-bg,
+.cc-intro.is-animating .cc-stage-btn,
+.cc-intro.is-animating .cc-intro-topbar {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .container {
@@ -2319,13 +2207,9 @@ body.intro-locked {
   }
 
   .cc-dagger-wrap {
-    top: -18%;
-    right: -10%;
-    width: min(215px, 52vw);
-  }
-
-  .cc-intro.is-piercing .cc-dagger-wrap {
-    transform: translate3d(-34px, 42px, 0) rotate(-7deg) scale(0.94);
+    top: -24%;
+    right: -11%;
+    width: min(210px, 50vw);
   }
 
   .mac-chrome {
