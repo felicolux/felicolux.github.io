@@ -3,281 +3,177 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Felice Colucci — Indie Developer</title>
-  <meta name="description" content="Felice Colucci — learner at the Apple Developer Academy in Naples, building playful native apps for iOS and macOS.">
-  <meta property="og:title" content="Felice Colucci — Indie Developer">
-  <meta property="og:description" content="Playful native apps for iOS and macOS, crafted in Naples.">
+  <title>Felice Colucci</title>
+  <meta name="description" content="Felice Colucci, Computer Engineering student at Federico II and Apple Developer Academy learner in Naples building playful native apps.">
+  <meta property="og:title" content="Felice Colucci">
+  <meta property="og:description" content="Computer Engineering student and Apple Developer Academy learner in Naples building playful native apps for macOS and iOS.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <!-- Scroll progress bar -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
 
-  <!-- Ambient drifting dot grid & soft blobs (parallax on scroll) -->
-  <div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
-  <div class="ambient-layer" aria-hidden="true">
-    <span class="blob blob-1" data-parallax="0.18"></span>
-    <span class="blob blob-2" data-parallax="-0.14"></span>
-    <span class="blob blob-3" data-parallax="0.22"></span>
-  </div>
-
-  <!-- Elastic cursor follower (homage to Lisse, desktop only) -->
-  <div class="cursor-toy" id="cursorToy" aria-hidden="true">
-    <span class="cursor-label" id="cursorLabel"></span>
-  </div>
-
-  <!-- Floating topbar -->
-  <header class="topbar" id="topbar">
-    <a class="brand" href="/" data-cursor="Home">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>felicolux</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#projects" data-cursor="Apps">Projects</a>
-      <a href="#journey" data-cursor="Story">Journey</a>
-      <a href="https://github.com/felicolux" target="_blank" rel="noopener noreferrer" data-cursor="GitHub ↗">GitHub</a>
-      <a class="nav-cta" href="#contact" data-cursor="Say hi!">Say hi</a>
-    </nav>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top">Felice Colucci</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#story">Story</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/felicolux" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- FULL-BLEED KINETIC HERO -->
     <section class="hero" id="top">
-      <div class="sticker-stage" aria-hidden="true">
-        <button class="sticker s-naples" type="button" data-parallax="-0.22" data-pop="Ciao! 🍕" tabindex="-1">Naples, IT</button>
-        <button class="sticker s-swift" type="button" data-parallax="0.28" data-pop="Swift 6 ⚡️" tabindex="-1">Swift</button>
-        <button class="sticker s-glass" type="button" data-parallax="-0.16" data-pop="0% CPU ✨" tabindex="-1">Liquid Glass</button>
-        <button class="sticker s-tilt" type="button" data-parallax="0.2" data-pop="Roll! ❄️" tabindex="-1">Tilt Physics</button>
-      </div>
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-slash" id="heroSlash" aria-hidden="true"></div>
 
-      <div class="hero-inner">
-        <p class="eyebrow reveal">
-          <span class="status-pulse" aria-hidden="true"></span>
-          Apple Developer Academy · Naples
-        </p>
-
-        <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Felice.">
-          <span class="line">
-            <span class="word-wrap"><span class="word">Hi,</span></span>
-            <span class="word-wrap"><span class="word">I'm</span></span>
-          </span>
-          <span class="line accent-line">
-            <span class="word-wrap"><span class="word name-highlight" id="nameWave">Felice.</span></span>
-          </span>
+      <div class="hero-content">
+        <h1 class="hero-title" id="heroTitle">
+          <span class="title-line"><span class="title-word">Playful software</span></span>
+          <span class="title-line"><span class="title-word title-accent">built in Naples.</span></span>
         </h1>
 
-        <p class="hero-sub reveal delay-2">
-          I build <strong>small, tactile, native apps</strong> for iPhone and Mac — the kind that feel alive under your fingers and stay light on your battery.
+        <p class="hero-copy">
+          I'm Felice Colucci, a Computer Engineering student at Federico II and Apple Developer Academy learner crafting tactile apps inspired by great games.
         </p>
 
-        <div class="hero-actions reveal delay-3">
-          <a class="btn btn-primary magnetic" href="#projects" data-cursor="Explore ↓">
-            See my apps
-            <span class="btn-arrow" aria-hidden="true">↓</span>
-          </a>
-          <button class="btn btn-ghost magnetic" id="cursorToggle" type="button" data-cursor="Toggle">
-            <span class="cursor-toggle-dot" aria-hidden="true"></span>
-            <span id="cursorToggleText">Glass cursor: ON</span>
-          </button>
-        </div>
-      </div>
-
-      <a class="scroll-hint" href="#marquee" aria-label="Scroll down">
-        <span class="mouse-shell"><span class="mouse-wheel"></span></span>
-        <span>scroll</span>
-      </a>
-    </section>
-
-    <!-- PLAYFUL SCROLLING MARQUEE -->
-    <section class="marquee-wrap" id="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <div class="marquee-group">
-          <span>SwiftUI</span><i class="sep">✦</i>
-          <span>AppKit</span><i class="sep">✦</i>
-          <span>Physics Toys</span><i class="sep">✦</i>
-          <span>Liquid Glass</span><i class="sep">✦</i>
-          <span>Indie Apps</span><i class="sep">✦</i>
-          <span>Naples</span><i class="sep">✦</i>
-          <span>0% CPU at Rest</span><i class="sep">✦</i>
-          <span>Handcrafted UI</span><i class="sep">✦</i>
-        </div>
-        <div class="marquee-group">
-          <span>SwiftUI</span><i class="sep">✦</i>
-          <span>AppKit</span><i class="sep">✦</i>
-          <span>Physics Toys</span><i class="sep">✦</i>
-          <span>Liquid Glass</span><i class="sep">✦</i>
-          <span>Indie Apps</span><i class="sep">✦</i>
-          <span>Naples</span><i class="sep">✦</i>
-          <span>0% CPU at Rest</span><i class="sep">✦</i>
-          <span>Handcrafted UI</span><i class="sep">✦</i>
+        <div class="hero-cta-wrap">
+          <a class="btn-primary" href="#projects">Explore my projects</a>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section projects" id="projects">
-      <div class="section-head reveal">
-        <span class="kicker">01 — Playground</span>
-        <h2>Things I've shipped</h2>
-        <p>Every card reacts to your cursor. Go on, poke them.</p>
-      </div>
+    <!-- PROJECTS: FULL-WIDTH INTERACTIVE EDITORIAL STAGES -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <header class="section-intro reveal">
+          <h2>Projects</h2>
+          <p>Native Swift software built to feel responsive under your hands. Try both playgrounds directly below.</p>
+        </header>
 
-      <div class="bento-grid">
-        <!-- PROJECT 1: LISSE -->
-        <article class="project-card card-lisse tilt-card reveal" data-tilt data-cursor="Try it!">
-          <div class="card-top">
-            <span class="pill pill-mac">macOS 26+ · Open Source</span>
-            <span class="pill pill-version">v1.0.1</span>
-          </div>
+        <!-- STAGE 1: LISSE -->
+        <article class="showcase showcase-lisse reveal">
+          <div class="stage-frame lisse-stage" id="lisseStage" data-mat="glass">
+            <canvas class="lisse-canvas" id="lisseCanvas" aria-label="Interactive Lisse cursor physics playground"></canvas>
 
-          <!-- Interactive mini playground for Lisse -->
-          <div class="lisse-stage" id="lisseStage" data-mat="glass">
-            <div class="stage-stripes" aria-hidden="true"></div>
-            <div class="stage-code" aria-hidden="true">0% CPU at rest</div>
-            <div class="stage-cursor" id="stageCursor" aria-hidden="true">
-              <svg viewBox="0 0 28 34" width="38" height="46" fill="none">
-                <path id="stageCursorPath" d="M3 2L24 19.5L13.5 21.5L17.5 30L12.8 32L8.8 23.2L3 28.5V2Z" />
-              </svg>
-            </div>
-            <div class="stage-pills" role="group" aria-label="Preview Lisse material">
-              <button class="mat-pill active" type="button" data-mat="glass">Glass</button>
-              <button class="mat-pill" type="button" data-mat="metal">Metal</button>
-              <button class="mat-pill" type="button" data-mat="clay">Clay</button>
+            <div class="segmented" role="tablist" aria-label="Lisse cursor material">
+              <button class="seg-option is-active" type="button" role="tab" aria-selected="true" data-mat="glass">Glass</button>
+              <button class="seg-option" type="button" role="tab" aria-selected="false" data-mat="metal">Metal</button>
+              <button class="seg-option" type="button" role="tab" aria-selected="false" data-mat="clay">Clay</button>
             </div>
           </div>
 
-          <div class="card-body">
+          <div class="showcase-copy">
             <h3>Lisse</h3>
-            <p>An elastic, Liquid Glass cursor for macOS built natively in Swift. 96-vertex contour melting across pointer, hand, text and resize states — pausing automatically at 0% CPU when you stop moving.</p>
-            <div class="card-actions">
-              <a class="btn btn-primary magnetic" href="https://github.com/felicolux/lisse/releases/latest" target="_blank" rel="noopener noreferrer" data-cursor="Download ↓">Download .dmg</a>
-              <a class="btn btn-secondary magnetic" href="https://github.com/felicolux/lisse" target="_blank" rel="noopener noreferrer" data-cursor="Code ↗">GitHub</a>
+            <p class="meta-line">macOS 26+ · Open source · v1.0.1</p>
+            <p>An elastic, Liquid Glass cursor for macOS written natively in Swift. Ninety-six aligned contour vertices melt smoothly between pointer, hand, text, and window resize states, pausing automatically at 0% CPU when still.</p>
+            <div class="showcase-actions">
+              <a class="btn-primary" href="https://github.com/felicolux/lisse/releases/latest" target="_blank" rel="noopener noreferrer">Download for macOS</a>
+              <a class="text-link" href="https://github.com/felicolux/lisse" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
             </div>
           </div>
         </article>
 
-        <!-- PROJECT 2: SNOWBALL -->
-        <article class="project-card card-snowball tilt-card reveal delay-1" data-tilt data-cursor="Roll!">
-          <div class="card-top">
-            <span class="pill pill-ios">iOS · App Store</span>
-            <span class="pill pill-game">Game</span>
-          </div>
+        <hr class="editorial-rule">
 
-          <!-- Interactive mini tilt arena for Snowball -->
-          <div class="snow-stage" id="snowStage">
-            <div class="snow-ring" aria-hidden="true"></div>
-            <div class="snow-ball" id="snowBall" aria-hidden="true">
-              <span class="snow-shine"></span>
-            </div>
-            <span class="snow-hint">Move your cursor to roll</span>
-          </div>
-
-          <div class="card-body">
-            <div class="snow-head">
-              <img class="app-icon" src="/snowball/icon.png" alt="Snowball app icon" width="52" height="52">
+        <!-- STAGE 2: SNOWBALL -->
+        <article class="showcase showcase-snowball reveal">
+          <div class="showcase-copy">
+            <div class="app-lockup">
+              <img class="app-icon" src="/snowball/icon.png" alt="Snowball app icon" width="56" height="56">
               <div>
                 <h3>Snowball: Tilt Puzzle</h3>
-                <span class="mini-sub">Sensor-based physics puzzle</span>
+                <p class="meta-line">iOS · App Store</p>
               </div>
             </div>
-            <p>Roll, grow, melt, jump, and blow your way through handcrafted levels built around your iPhone's gyroscope and microphone.</p>
-            <div class="card-actions">
-              <a class="btn btn-primary magnetic" href="https://apps.apple.com/app/id6847084988" target="_blank" rel="noopener noreferrer" data-cursor="App Store ↗">App Store</a>
-              <a class="btn btn-secondary magnetic" href="/snowball/" data-cursor="Read →">Learn More</a>
-              <a class="btn btn-secondary magnetic" href="/snowball/support.html" data-cursor="Help">Support</a>
+            <p>A minimalist physics puzzle built around your iPhone's gyroscope and microphone. Roll, grow, melt, jump, and blow your way across handcrafted snowy courses.</p>
+            <div class="showcase-actions">
+              <a class="btn-primary" href="https://apps.apple.com/app/id6847084988" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+              <a class="text-link" href="/snowball/">Learn more</a>
+              <a class="text-link" href="/snowball/support.html">Support</a>
             </div>
           </div>
-        </article>
 
-        <!-- PROJECT 3: NEXT UP TEASER -->
-        <article class="project-card card-next tilt-card reveal delay-2" data-tilt data-cursor="Soon…">
-          <div class="next-inner">
-            <span class="next-emoji" id="nextEmoji" aria-hidden="true">🧪</span>
-            <h3>Something new is brewing</h3>
-            <p>Always tinkering with SwiftUI, tiny utilities, and tactile interactions. Follow along on GitHub to catch the next drop.</p>
-            <a class="btn btn-secondary magnetic" href="https://github.com/felicolux" target="_blank" rel="noopener noreferrer" data-cursor="Follow ↗">@felicolux on GitHub</a>
+          <div class="stage-frame snow-stage" id="snowStage">
+            <canvas class="snow-canvas" id="snowCanvas" aria-label="Interactive Snowball physics tilt arena"></canvas>
+            <p class="stage-caption">Move across the ice to roll the snowball</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SCROLL-DRIVEN JOURNEY -->
-    <section class="section journey" id="journey">
-      <div class="section-head reveal">
-        <span class="kicker">02 — Journey</span>
-        <h2>How it's rolling</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-rail" aria-hidden="true">
-          <div class="timeline-fill" id="timelineFill"></div>
+    <!-- STORY: SCROLL-DRIVEN PERSONALITY CHAPTERS (PERSONA OBSIDIAN + CRIMSON RAIL) -->
+    <section class="story-section" id="story">
+      <div class="story-slash-top" aria-hidden="true"></div>
+      <div class="container story-grid">
+        <div class="story-sticky">
+          <h2>Beyond the code</h2>
+          <p>Good software borrows its energy from everything outside the IDE: the games you stay up playing, the places you live, and the people you cook for.</p>
         </div>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="t-date">Naples, Italy</span>
-            <h3>Joined the Apple Developer Academy</h3>
-            <p>Started learning Swift, design fundamentals, and how to turn small playful ideas into real apps people can actually hold.</p>
+        <div class="chapter-list" id="chapterList">
+          <div class="chapter-rail" aria-hidden="true">
+            <div class="chapter-rail-fill" id="chapterRailFill"></div>
           </div>
-        </div>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="t-date">First App Store ship</span>
-            <h3>Snowball: Tilt Puzzle</h3>
-            <p>Built a minimalist physics puzzle powered by iPhone sensors — rolling, melting, jumping, and blowing across handcrafted levels.</p>
-          </div>
-        </div>
+          <article class="chapter reveal">
+            <h3>Two classrooms, one obsession</h3>
+            <p class="chapter-meta">Naples · Federico II &amp; Apple Developer Academy</p>
+            <p>I study Computer Engineering at Università degli Studi di Napoli Federico II while training at the Apple Developer Academy. One gives me the systems thinking behind low-level performance; the other pushes me to ship native Swift apps with care.</p>
+          </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="t-date">Jan 2027 · Open Source</span>
-            <h3>Lisse v1.0.1</h3>
-            <p>Brought elastic spring physics and native Liquid Glass refraction to the macOS cursor, engineered to sleep at 0% CPU.</p>
-          </div>
-        </div>
+          <article class="chapter reveal">
+            <h3>Guided by great game feel</h3>
+            <p class="chapter-meta">The Legend of Zelda &amp; Persona</p>
+            <p>Video games taught me that responsiveness is emotional. I love how Zelda rewards curiosity through physical systems and how Persona turns even a menu transition into a bold visual statement. I also practice game QA and bug tracking with JIRA, hunting down UI glitches and gameplay edge cases.</p>
+          </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot pulse-dot"></div>
-          <div class="timeline-card">
-            <span class="t-date">Next</span>
-            <h3>More indie experiments</h3>
-            <p>Exploring macOS utilities, iOS widgets, and anything that feels unreasonably fun to interact with.</p>
-          </div>
+          <article class="chapter reveal">
+            <h3>A year in South Africa</h3>
+            <p class="chapter-meta">Cape Town · Salamanca · Lisbon · Intercultura</p>
+            <p>In 2023 an Intercultura scholarship took me to Cape Town for a full exchange year, followed by study and work stints in Spain and Portugal. Today I volunteer as a student exchange coordinator in Naples, helping new Italian and international students make sense of their own leap abroad.</p>
+          </article>
+
+          <article class="chapter reveal">
+            <h3>Campfires, riffs, and fast rallies</h3>
+            <p class="chapter-meta">CNGEI Scouts · Guitar · Badminton</p>
+            <p>Outside engineering I volunteer with CNGEI Scouts, guiding kids aged 8 to 12 and cooking for the group on campouts. I picked up the guitar in 2019 after watching Bohemian Rhapsody, played a few school stages in South Africa, and unwind on the badminton court where every point is fast and solo.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT / CTA -->
-    <section class="section contact" id="contact">
-      <div class="contact-card reveal">
-        <span class="kicker">03 — Say hi</span>
-        <h2>Want to chat about apps, Swift, or weird UI ideas?</h2>
-        <p>My inbox is always open — grab my email or ping me on GitHub.</p>
-        <div class="contact-actions">
-          <button class="btn btn-primary magnetic" id="copyEmailBtn" type="button" data-email="felicolux@gmail.com" data-cursor="Copy!">
-            <span id="copyEmailLabel">Copy felicolux@gmail.com</span>
-          </button>
-          <a class="btn btn-secondary magnetic" href="https://github.com/felicolux" target="_blank" rel="noopener noreferrer" data-cursor="GitHub ↗">GitHub Profile</a>
+    <!-- FULL-BLEED CHROMATIC CONTACT CLOSER -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <h2>Let's make something worth playing with.</h2>
+          <p>Always happy to talk about Swift, macOS and iOS engineering, internships, or your favorite dungeon in Zelda.</p>
+          <div class="contact-actions">
+            <button class="btn-dark" id="copyEmailBtn" type="button" data-email="felicolux@gmail.com">
+              <span id="copyEmailLabel">Copy felicolux@gmail.com</span>
+            </button>
+            <a class="contact-link" href="mailto:felicolux@gmail.com">Open mail app</a>
+            <a class="contact-link" href="https://github.com/felicolux" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>&copy; 2027 Felice Colucci · Made with Swift enthusiasm &amp; too much espresso in Naples.</p>
-    <a href="#top" class="back-top" data-cursor="Up ↑">Back to top ↑</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2027 Felice Colucci · Naples, Italy</p>
+      <a class="footer-link" href="#top">Back to top</a>
+    </div>
   </footer>
-
-  <!-- Pop toast container for stickers / confetti -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="home.js" defer></script>
 </body>
