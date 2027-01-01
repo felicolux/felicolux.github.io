@@ -7,9 +7,9 @@
       "meta.description": "Felice Colucci, Computer Engineering student at Federico II and Apple Developer Academy learner in Naples building playful native apps.",
       "aria.nav": "Primary",
       "aria.lang": "Language selector",
-      "aria.lisseCanvas": "Interactive Lisse cursor physics playground",
       "aria.lisseTabs": "Lisse cursor material",
-      "aria.snowCanvas": "Interactive Snowball physics tilt arena",
+      "aria.lisseShapes": "Lisse cursor state",
+      "intro.hint": "Click or tap to break the seal",
       "nav.projects": "Projects",
       "nav.skills": "Skills",
       "nav.story": "Story",
@@ -22,22 +22,30 @@
       "hero.cta": "Explore my projects",
       "hero.contactCta": "Send a calling card",
       "projects.headingRest": "ROJECTS",
-      "projects.tag": "MISSION LOG · PLAYABLE DEMOS",
-      "projects.intro": "Native Swift software built to feel responsive under your hands. Try both playgrounds directly below.",
-      "lisse.canvasPrompt": "Move and click to feel the spring",
+      "projects.tag": "MISSION LOG · SHIPPED APPS",
+      "projects.intro": "Native Swift software built with care for macOS and iOS. Inspect each app's craft, materials, and mechanics below.",
+      "lisse.idleSpec": "0% CPU IDLE",
       "lisse.mat.glass": "Glass",
       "lisse.mat.metal": "Metal",
       "lisse.mat.clay": "Clay",
+      "lisse.shape.pointer": "Pointer",
+      "lisse.shape.hand": "Hand",
+      "lisse.shape.text": "Text",
+      "lisse.shape.resize": "Resize",
+      "lisse.specSigned": "Notarized DMG",
       "lisse.meta": "macOS 26+ · Open source · v1.0.1",
       "lisse.desc": "An elastic, Liquid Glass cursor for macOS written natively in Swift. Ninety-six aligned contour vertices melt smoothly between pointer, hand, text, and window resize states, pausing automatically at 0% CPU when still.",
       "lisse.cta": "Download for macOS",
       "lisse.source": "View source on GitHub",
       "snowball.meta": "iOS · App Store",
       "snowball.desc": "A minimalist physics puzzle built around your iPhone's gyroscope and microphone. Roll, grow, melt, jump, and blow your way across handcrafted snowy courses.",
+      "snowball.specFree": "12 Free Levels",
+      "snowball.c1": "TILT GRAVITY",
+      "snowball.c2": "GROW & SMASH",
+      "snowball.c3": "MIC BREEZE",
       "snowball.cta": "Download on the App Store",
       "snowball.more": "Learn more",
       "snowball.support": "Support",
-      "snowball.caption": "Move across the ice to roll the snowball",
       "skills.headingRest": "KILLS & EQUIP",
       "skills.tag": "RPG LOADOUT · VERIFIED TOOLKIT",
       "skills.cat.apple": "Apple & Native",
@@ -84,9 +92,9 @@
       "meta.description": "Felice Colucci, studente di Ingegneria Informatica alla Federico II e learner all'Apple Developer Academy di Napoli. Sviluppo app native per macOS e iOS.",
       "aria.nav": "Navigazione principale",
       "aria.lang": "Selettore lingua",
-      "aria.lisseCanvas": "Area interattiva per provare la fisica del cursore Lisse",
       "aria.lisseTabs": "Materiale del cursore Lisse",
-      "aria.snowCanvas": "Arena interattiva di Snowball",
+      "aria.lisseShapes": "Stato del cursore Lisse",
+      "intro.hint": "Clicca o tocca per rompere il sigillo",
       "nav.projects": "Progetti",
       "nav.skills": "Skills",
       "nav.story": "Chi sono",
@@ -99,22 +107,30 @@
       "hero.cta": "Scopri i progetti",
       "hero.contactCta": "Invia una Calling Card",
       "projects.headingRest": "ROGETTI",
-      "projects.tag": "MISSIONI · DEMO INTERATTIVE",
-      "projects.intro": "App native in Swift curate nei dettagli e piacevoli da usare. Puoi provarle entrambe qui sotto.",
-      "lisse.canvasPrompt": "Muovi e clicca per provare la fisica",
+      "projects.tag": "MISSIONI · APP PUBBLICATE",
+      "projects.intro": "App native in Swift curate nei dettagli per macOS e iOS. Esplora materiali, interfacce e meccaniche qui sotto.",
+      "lisse.idleSpec": "0% CPU DA FERMO",
       "lisse.mat.glass": "Vetro",
       "lisse.mat.metal": "Metallo",
       "lisse.mat.clay": "Argilla",
+      "lisse.shape.pointer": "Freccia",
+      "lisse.shape.hand": "Mano",
+      "lisse.shape.text": "Testo",
+      "lisse.shape.resize": "Ridim.",
+      "lisse.specSigned": "DMG Notarizzato",
       "lisse.meta": "macOS 26+ · Open source · v1.0.1",
       "lisse.desc": "Un cursore elastico in stile Liquid Glass per macOS, sviluppato in Swift nativo. Le forme si trasformano con fluidità tra puntatore, mano, selezione testo e ridimensionamento, azzerando il consumo di CPU quando il cursore è fermo.",
       "lisse.cta": "Scarica per macOS",
       "lisse.source": "Codice su GitHub",
       "snowball.meta": "iOS · App Store",
       "snowball.desc": "Un puzzle game minimalista basato sulla fisica, che sfrutta giroscopio e microfono dell'iPhone. Rotola, cresci, sciogliti, salta e soffia per superare livelli innevati disegnati uno a uno.",
+      "snowball.specFree": "12 Livelli Gratis",
+      "snowball.c1": "GRAVITÀ TILT",
+      "snowball.c2": "CRESCI & ROMPI",
+      "snowball.c3": "SOFFIO MIC",
       "snowball.cta": "Scarica su App Store",
       "snowball.more": "Scopri di più",
       "snowball.support": "Supporto",
-      "snowball.caption": "Muoviti sul ghiaccio per farla rotolare",
       "skills.headingRest": "KILLS & EQUIP",
       "skills.tag": "MENU RPG · STRUMENTI REALI",
       "skills.cat.apple": "Apple & Nativo",
@@ -330,10 +346,74 @@
   let currentLang = "en";
   let activeSkillCategory = "apple";
   let activeSkillIndex = 0;
-  let redrawLisseCanvas = null;
+  let updateLisseReadout = null;
 
   function t(key) {
     return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || "";
+  }
+
+  // ---------- 0.5 Calling Card Intro (Dagger Strike + Slash Reveal) ----------
+  const ccIntro = document.getElementById("callingCardIntro");
+  const ccStageBtn = document.getElementById("ccStageBtn");
+  const ccDaggerWrap = document.getElementById("ccDaggerWrap");
+  const replayIntroBtn = document.getElementById("replayIntroBtn");
+  let introDismissed = false;
+
+  function dismissIntroImmediately() {
+    introDismissed = true;
+    document.body.classList.remove("intro-locked");
+    if (ccIntro) ccIntro.classList.add("is-gone");
+  }
+
+  function triggerCallingCardStrike() {
+    if (!ccIntro || introDismissed) return;
+    introDismissed = true;
+    ccIntro.classList.add("is-piercing");
+
+    setTimeout(() => {
+      triggerSlashWipe();
+    }, 220);
+
+    setTimeout(() => {
+      ccIntro.classList.add("is-gone");
+      ccIntro.classList.remove("is-piercing");
+      document.body.classList.remove("intro-locked");
+    }, 390);
+  }
+
+  function openCallingCardIntro() {
+    if (!ccIntro) return;
+    introDismissed = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    ccIntro.classList.remove("is-gone", "is-piercing");
+    document.body.classList.add("intro-locked");
+  }
+
+  // Skip intro automatically for reduced motion or direct deep-link anchors
+  if (prefersReduced || (window.location.hash && window.location.hash !== "#top")) {
+    dismissIntroImmediately();
+  }
+
+  if (ccStageBtn) {
+    ccStageBtn.addEventListener("click", triggerCallingCardStrike);
+  }
+
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener("click", () => {
+      triggerSlashWipe();
+      setTimeout(openCallingCardIntro, 180);
+    });
+  }
+
+  // Subtle dagger pointer-tracking tension on desktop
+  if (ccIntro && ccDaggerWrap && !prefersReduced) {
+    ccIntro.addEventListener("pointermove", (e) => {
+      if (introDismissed) return;
+      const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 16;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 14;
+      ccDaggerWrap.style.marginRight = `${-nx * 0.4}px`;
+      ccDaggerWrap.style.marginTop = `${ny * 0.4}px`;
+    }, { passive: true });
   }
 
   // ---------- 1. Persona 5 Slash Transition Helper ----------
@@ -446,14 +526,13 @@
 
     const primaryNav = document.getElementById("primaryNav");
     if (primaryNav) primaryNav.setAttribute("aria-label", t("aria.nav"));
-    const langSwitch = document.querySelector(".lang-switch");
-    if (langSwitch) langSwitch.setAttribute("aria-label", t("aria.lang"));
-    const lisseCanvasEl = document.getElementById("lisseCanvas");
-    if (lisseCanvasEl) lisseCanvasEl.setAttribute("aria-label", t("aria.lisseCanvas"));
+    document.querySelectorAll(".lang-switch").forEach((sw) => {
+      sw.setAttribute("aria-label", t("aria.lang"));
+    });
     const lisseTabsEl = document.getElementById("lisseMaterialTabs");
     if (lisseTabsEl) lisseTabsEl.setAttribute("aria-label", t("aria.lisseTabs"));
-    const snowCanvasEl = document.getElementById("snowCanvas");
-    if (snowCanvasEl) snowCanvasEl.setAttribute("aria-label", t("aria.snowCanvas"));
+    const lisseShapesEl = document.getElementById("lisseShapeTabs");
+    if (lisseShapesEl) lisseShapesEl.setAttribute("aria-label", t("aria.lisseShapes"));
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       const active = btn.dataset.lang === currentLang;
@@ -463,8 +542,8 @@
 
     renderSkillMenu();
 
-    if (typeof redrawLisseCanvas === "function") {
-      redrawLisseCanvas();
+    if (typeof updateLisseReadout === "function") {
+      updateLisseReadout();
     }
 
     if (persist) {
@@ -742,378 +821,78 @@
     if (!prefersReduced) heroRaf = requestAnimationFrame(tickHero);
   }
 
-  // ---------- 8. Interactive Lisse Cursor Physics Stage ----------
-  const lisseStage = document.getElementById("lisseStage");
-  const lisseCanvas = document.getElementById("lisseCanvas");
-  if (lisseStage && lisseCanvas) {
-    const ctx = lisseCanvas.getContext("2d");
-    let w = 0;
-    let h = 0;
-    let material = "glass";
+  // ---------- 8. Lisse macOS Studio Material & State Inspector ----------
+  const lisseStudio = document.getElementById("lisseStudio");
+  const lisseMacroWrap = document.getElementById("lisseMacroWrap");
+  const lisseMacroPath = document.getElementById("lisseMacroPath");
+  const lisseStateTag = document.getElementById("lisseStateTag");
 
-    let tx = 0;
-    let ty = 0;
-    let px = 0;
-    let py = 0;
-    let vx = 0;
-    let vy = 0;
-    let press = 1;
-    let targetPress = 1;
-    let isPointerInside = false;
-    let ripples = [];
-    let raf = null;
-
-    function resizeLisse() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = lisseStage.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
-      lisseCanvas.width = Math.round(w * dpr);
-      lisseCanvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!isPointerInside) {
-        tx = w * 0.68;
-        ty = h * 0.54;
-        px = tx;
-        py = ty;
+  if (lisseStudio && lisseMacroPath) {
+    const LISSE_SHAPES = {
+      pointer: {
+        d: "M36 16 L36 96 L56 78 L69 104 L82 97 L69 72 L94 71 Z",
+        label: { en: "POINTER · 96 VERTICES", it: "FRECCIA · 96 VERTICI" }
+      },
+      hand: {
+        d: "M52 16 C57 16 61 20 61 26 L61 48 L67 45 C72 44 76 47 76 52 L82 50 C87 50 91 54 91 60 L91 74 C91 92 78 104 60 104 C44 104 34 94 29 82 L22 68 C20 63 23 58 28 57 C33 56 37 59 41 64 L44 68 L44 26 C44 20 47 16 52 16 Z",
+        label: { en: "POINTING HAND · MORPH", it: "MANO · MORPH FLUIDO" }
+      },
+      text: {
+        d: "M42 18 L78 18 L78 28 L66 28 L66 92 L78 92 L78 102 L42 102 L42 92 L54 92 L54 28 L42 28 Z",
+        label: { en: "I-BEAM TEXT · MORPH", it: "SELEZIONE TESTO · MORPH" }
+      },
+      resize: {
+        d: "M16 60 L38 40 L38 52 L82 52 L82 40 L104 60 L82 80 L82 68 L38 68 L38 80 Z",
+        label: { en: "WINDOW RESIZE · MORPH", it: "RIDIMENSIONAMENTO · MORPH" }
       }
-      drawLisse();
+    };
+
+    let currentShape = "pointer";
+
+    function triggerMorphPop() {
+      if (!lisseMacroWrap || prefersReduced) return;
+      lisseMacroWrap.classList.remove("is-morphing");
+      void lisseMacroWrap.offsetWidth;
+      lisseMacroWrap.classList.add("is-morphing");
     }
 
-    function traceCursorPath(ctx2) {
-      ctx2.beginPath();
-      ctx2.moveTo(0, 0);
-      ctx2.lineTo(0, 26);
-      ctx2.lineTo(6.6, 20.4);
-      ctx2.lineTo(10.8, 28.4);
-      ctx2.lineTo(15.2, 26.2);
-      ctx2.lineTo(11.1, 18.4);
-      ctx2.lineTo(19.6, 18.1);
-      ctx2.closePath();
-    }
-
-    function drawLisse() {
-      if (!w || !h) return;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.fillStyle = "#101118";
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle diagonal red accent strip inside playground
-      ctx.fillStyle = "rgba(230, 0, 18, 0.16)";
-      ctx.beginPath();
-      ctx.moveTo(w * 0.65, 0);
-      ctx.lineTo(w, 0);
-      ctx.lineTo(w * 0.82, h);
-      ctx.lineTo(w * 0.48, h);
-      ctx.closePath();
-      ctx.fill();
-
-      const tileW = Math.min(w * (w < 480 ? 0.84 : 0.64), 350);
-      const tileH = Math.min(h * 0.44, 150);
-      const tileX = (w - tileW) * 0.5;
-      const tileY = (h - tileH) * 0.40;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(tileX, tileY, tileW, tileH, 6);
-      ctx.clip();
-
-      const grad = ctx.createLinearGradient(tileX, tileY, tileX + tileW, tileY + tileH);
-      grad.addColorStop(0, "#e60012");
-      grad.addColorStop(0.45, "#7e22ce");
-      grad.addColorStop(0.8, "#0ea5e9");
-      grad.addColorStop(1, "#ffe600");
-      ctx.fillStyle = grad;
-      ctx.fillRect(tileX, tileY, tileW, tileH);
-
-      ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
-      for (let i = 1; i <= 3; i++) {
-        ctx.fillRect(tileX, tileY + (tileH / 4) * i - 3, tileW, 6);
-      }
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `700 ${w < 420 ? 13 : 15}px "Space Grotesk", sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(t("lisse.canvasPrompt"), tileX + tileW / 2, tileY + tileH / 2);
-      ctx.restore();
-
-      // Crisp P5 white frame around gradient card
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(tileX, tileY, tileW, tileH, 6);
-      ctx.stroke();
-
-      for (const r of ripples) {
-        const alpha = (1 - r.t) * 0.85;
-        ctx.save();
-        ctx.strokeStyle = material === "clay"
-          ? `rgba(246, 168, 146, ${alpha})`
-          : `rgba(255, 255, 255, ${alpha})`;
-        ctx.lineWidth = 2.2 * (1 - r.t) + 0.5;
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 8 + r.t * 36, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      const speed = Math.hypot(vx, vy);
-      const bank = Math.max(-0.34, Math.min(0.34, -vx * 0.012));
-      const stretch = Math.min(0.24, speed * 0.006);
-      const scale = 1.48 * press;
-
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(bank);
-      ctx.scale(scale * (1 - stretch * 0.28), scale * (1 + stretch * 0.42));
-
-      ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 4;
-      traceCursorPath(ctx);
-
-      if (material === "glass") {
-        const gFill = ctx.createLinearGradient(0, 0, 20, 28);
-        gFill.addColorStop(0, "rgba(255, 255, 255, 0.48)");
-        gFill.addColorStop(0.5, "rgba(180, 232, 255, 0.16)");
-        gFill.addColorStop(1, "rgba(255, 255, 255, 0.38)");
-        ctx.fillStyle = gFill;
-        ctx.fill();
-        ctx.restore();
-
-        traceCursorPath(ctx);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.96)";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      } else if (material === "metal") {
-        const mFill = ctx.createLinearGradient(0, 0, 20, 28);
-        mFill.addColorStop(0, "#f7fafd");
-        mFill.addColorStop(0.35, "#d6dde7");
-        mFill.addColorStop(0.72, "#97a2b3");
-        mFill.addColorStop(1, "#b4becd");
-        ctx.fillStyle = mFill;
-        ctx.fill();
-        ctx.restore();
-
-        traceCursorPath(ctx);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-      } else {
-        const cFill = ctx.createLinearGradient(0, 0, 20, 28);
-        cFill.addColorStop(0, "#ffe8d9");
-        cFill.addColorStop(0.55, "#f2ab94");
-        cFill.addColorStop(1, "#d06a5f");
-        ctx.fillStyle = cFill;
-        ctx.fill();
-        ctx.restore();
-
-        traceCursorPath(ctx);
-        ctx.strokeStyle = "#9b3f39";
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-      }
-
-      ctx.restore();
-    }
-
-    function stepLisse() {
-      const stiffness = 0.13;
-      const damping = 0.72;
-      vx = (vx + (tx - px) * stiffness) * damping;
-      vy = (vy + (ty - py) * stiffness) * damping;
-      px += vx;
-      py += vy;
-
-      press += (targetPress - press) * 0.28;
-
-      for (const r of ripples) r.t += 0.048;
-      ripples = ripples.filter((r) => r.t < 1);
-
-      drawLisse();
-
-      const moving = Math.hypot(tx - px, ty - py) > 0.2 || Math.hypot(vx, vy) > 0.2;
-      const pressing = Math.abs(targetPress - press) > 0.005;
-      if (moving || pressing || ripples.length > 0) {
-        raf = requestAnimationFrame(stepLisse);
-      } else {
-        px = tx;
-        py = ty;
-        drawLisse();
-        raf = null;
+    function syncLisseUI() {
+      const shapeData = LISSE_SHAPES[currentShape] || LISSE_SHAPES.pointer;
+      lisseMacroPath.setAttribute("d", shapeData.d);
+      if (lisseStateTag) {
+        lisseStateTag.textContent = shapeData.label[currentLang] || shapeData.label.en;
       }
     }
 
-    function wakeLisse() {
-      if (!raf) raf = requestAnimationFrame(stepLisse);
-    }
-
-    lisseStage.addEventListener("pointermove", (e) => {
-      const rect = lisseStage.getBoundingClientRect();
-      isPointerInside = true;
-      tx = e.clientX - rect.left;
-      ty = e.clientY - rect.top;
-      wakeLisse();
-    });
-
-    lisseStage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".p5-segmented")) return;
-      targetPress = 0.74;
-      const rect = lisseStage.getBoundingClientRect();
-      ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t: 0 });
-      wakeLisse();
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (targetPress !== 1) {
-        targetPress = 1;
-        wakeLisse();
-      }
-    });
-
-    lisseStage.addEventListener("pointerleave", () => {
-      isPointerInside = false;
-      tx = w * 0.68;
-      ty = h * 0.54;
-      wakeLisse();
-    });
-
-    lisseStage.querySelectorAll(".seg-option").forEach((tab) => {
-      tab.addEventListener("click", (e) => {
-        e.stopPropagation();
-        material = tab.dataset.mat || "glass";
-        lisseStage.dataset.mat = material;
-        lisseStage.querySelectorAll(".seg-option").forEach((tEl) => {
+    lisseStudio.querySelectorAll("#lisseMaterialTabs .studio-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mat = tab.dataset.mat || "glass";
+        lisseStudio.dataset.mat = mat;
+        lisseStudio.querySelectorAll("#lisseMaterialTabs .studio-tab").forEach((tEl) => {
           const active = tEl === tab;
           tEl.classList.toggle("is-active", active);
           tEl.setAttribute("aria-selected", String(active));
         });
-        drawLisse();
+        triggerMorphPop();
       });
     });
 
-    redrawLisseCanvas = drawLisse;
-    window.addEventListener("resize", resizeLisse);
-    resizeLisse();
-  }
-
-  // ---------- 9. Interactive Snowball Physics Arena ----------
-  const snowStage = document.getElementById("snowStage");
-  const snowCanvas = document.getElementById("snowCanvas");
-  if (snowStage && snowCanvas) {
-    const ctx = snowCanvas.getContext("2d");
-    let w = 0;
-    let h = 0;
-    let bx = 0;
-    let by = 0;
-    let bvx = 0;
-    let bvy = 0;
-    let tiltX = 0;
-    let tiltY = 0;
-    let ballR = 26;
-    let trail = [];
-    let snowRaf = null;
-
-    function resizeSnow() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = snowStage.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
-      snowCanvas.width = Math.round(w * dpr);
-      snowCanvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      bx = w * 0.5;
-      by = h * 0.46;
-      drawSnow();
-    }
-
-    function drawSnow() {
-      if (!w || !h) return;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(10, 10, 12, 0.16)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.46, Math.min(w, h) * 0.24, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      for (const p of trail) {
-        ctx.fillStyle = `rgba(145, 194, 218, ${p.a * 0.4})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = "rgba(10, 10, 12, 0.22)";
-      ctx.beginPath();
-      ctx.ellipse(bx + 3, by + ballR * 0.86, ballR * 0.9, ballR * 0.32, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      const grad = ctx.createRadialGradient(
-        bx - ballR * 0.34, by - ballR * 0.34, ballR * 0.1,
-        bx, by, ballR
-      );
-      grad.addColorStop(0, "#ffffff");
-      grad.addColorStop(0.58, "#e6f4fa");
-      grad.addColorStop(1, "#a7cde0");
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(bx, by, ballR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(10, 10, 12, 0.28)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    function stepSnow() {
-      bvx = (bvx + tiltX * 0.65) * 0.93;
-      bvy = (bvy + tiltY * 0.65) * 0.93;
-      bx += bvx;
-      by += bvy;
-
-      const pad = ballR + 14;
-      if (bx < pad) { bx = pad; bvx *= -0.58; }
-      if (bx > w - pad) { bx = w - pad; bvx *= -0.58; }
-      if (by < pad) { by = pad; bvy *= -0.58; }
-      if (by > h - pad - 28) { by = h - pad - 28; bvy *= -0.58; }
-
-      const speed = Math.hypot(bvx, bvy);
-      if (speed > 0.7) {
-        trail.push({ x: bx, y: by, r: ballR * 0.42, a: 1 });
-        if (trail.length > 22) trail.shift();
-      }
-      for (const p of trail) p.a *= 0.92;
-      trail = trail.filter((p) => p.a > 0.04);
-
-      drawSnow();
-
-      if (speed > 0.08 || Math.hypot(tiltX, tiltY) > 0.02 || trail.length > 0) {
-        snowRaf = requestAnimationFrame(stepSnow);
-      } else {
-        snowRaf = null;
-      }
-    }
-
-    snowStage.addEventListener("pointermove", (e) => {
-      const rect = snowStage.getBoundingClientRect();
-      tiltX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
-      tiltY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
-      if (!snowRaf) snowRaf = requestAnimationFrame(stepSnow);
+    lisseStudio.querySelectorAll("#lisseShapeTabs .studio-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentShape = tab.dataset.shape || "pointer";
+        lisseStudio.dataset.shape = currentShape;
+        lisseStudio.querySelectorAll("#lisseShapeTabs .studio-tab").forEach((tEl) => {
+          const active = tEl === tab;
+          tEl.classList.toggle("is-active", active);
+          tEl.setAttribute("aria-selected", String(active));
+        });
+        syncLisseUI();
+        triggerMorphPop();
+      });
     });
 
-    snowStage.addEventListener("pointerleave", () => {
-      tiltX = 0;
-      tiltY = 0;
-    });
-
-    window.addEventListener("resize", resizeSnow);
-    resizeSnow();
+    updateLisseReadout = syncLisseUI;
+    syncLisseUI();
   }
 
   // ---------- 10. Copy Email Action ----------

@@ -43,8 +43,318 @@ body {
   overflow-x: clip;
 }
 
-body.drawer-open {
+body.drawer-open,
+body.intro-locked {
   overflow: hidden;
+}
+
+/* ==========================================================================
+   0. CALLING CARD INTRO — INTERACTIVE PERSONA 5 ENTRANCE
+   ========================================================================== */
+.cc-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: var(--p5-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow: hidden;
+  transition: opacity 280ms var(--ease-snap), visibility 280ms;
+}
+
+.cc-intro.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cc-intro-bg {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(230, 0, 18, 0.24) 0%, rgba(10, 10, 12, 0.96) 58%),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.025) 0deg 15deg, transparent 15deg 30deg);
+  pointer-events: none;
+  animation: slowPulseSpin 65s linear infinite;
+}
+
+.cc-intro-topbar {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  z-index: 5;
+}
+
+.cc-stage-btn {
+  position: relative;
+  z-index: 3;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  cursor: pointer;
+  color: var(--p5-white);
+  outline: none;
+}
+
+.cc-stage-btn:focus-visible .cc-card-wrap {
+  outline: 3px solid var(--p5-cyan);
+  outline-offset: 8px;
+}
+
+.cc-card-wrap {
+  position: relative;
+  width: min(560px, 84vw);
+  aspect-ratio: 1200 / 780;
+  transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg);
+  box-shadow: -20px 28px 0 rgba(0, 0, 0, 0.85), 0 36px 70px rgba(0, 0, 0, 0.78);
+  border: 4px solid var(--p5-white);
+  animation: cardSlamIn 560ms var(--ease-snap) both;
+  transition: transform 240ms var(--ease-snap), box-shadow 240ms var(--ease-snap);
+}
+
+.cc-stage-btn:hover .cc-card-wrap {
+  transform: perspective(1100px) rotateX(14deg) rotateY(-3deg) rotateZ(-4.5deg) scale(1.025);
+  box-shadow: -24px 34px 0 rgba(0, 0, 0, 0.9), 0 42px 84px rgba(230, 0, 18, 0.34);
+}
+
+@keyframes cardSlamIn {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(34deg) rotateZ(-14deg) scale(1.22) translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(1);
+  }
+}
+
+.cc-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Ransom-cutout motto on Calling Card (like TAKE YOUR HEART) */
+.cc-card-motto {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%) rotate(-3deg);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.6vw, 2.35rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--p5-white);
+  text-shadow: 4px 4px 0 #000000;
+  pointer-events: none;
+}
+
+.cc-m-space {
+  width: 0.36em;
+}
+
+.cc-m-cut {
+  display: inline-block;
+  background: var(--p5-white);
+  color: var(--p5-black);
+  border: 2.5px solid var(--p5-black);
+  padding: 0 0.14em;
+  margin: 0 0.04em;
+  transform: rotate(-8deg) translateY(-2px);
+  text-shadow: none;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.cc-m-cut-dark {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  border-color: var(--p5-white);
+  transform: rotate(7deg) translateY(1px);
+}
+
+/* Subtle pulsing reticle pinpoint where the dagger aims */
+.cc-reticle {
+  position: absolute;
+  left: 49%;
+  top: 52%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cc-reticle-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(10, 10, 12, 0.8);
+  animation: reticlePulse 1.75s var(--ease-snap) infinite;
+}
+
+.cc-reticle-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--p5-white);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--p5-cyan);
+}
+
+@keyframes reticlePulse {
+  0%   { transform: scale(0.65); opacity: 0.95; }
+  70%  { transform: scale(1.95); opacity: 0; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+/* Impact FX on click/tap */
+.cc-impact-burst {
+  position: absolute;
+  left: 49%;
+  top: 52%;
+  width: 240px;
+  height: auto;
+  transform: translate(-50%, -50%) scale(0.15) rotate(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cc-impact-wave {
+  position: absolute;
+  left: 49%;
+  top: 52%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 5px solid var(--p5-white);
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Inked Comic Dagger Aiming Down-Left at the Card Center */
+.cc-dagger-wrap {
+  position: absolute;
+  top: -15%;
+  right: -13%;
+  width: min(330px, 50vw);
+  pointer-events: none;
+  z-index: 6;
+  transform-origin: 18% 82%;
+  animation: daggerPoise 2.2s ease-in-out infinite;
+  transition: transform 150ms var(--ease-snap);
+}
+
+.cc-dagger-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(-14px 20px 10px rgba(0, 0, 0, 0.72));
+}
+
+@keyframes daggerPoise {
+  0%, 100% { transform: translate3d(18px, -22px, 0) rotate(2deg); }
+  50%      { transform: translate3d(8px, -11px, 0) rotate(-1deg); }
+}
+
+.cc-stage-btn:hover .cc-dagger-wrap {
+  animation: none;
+  transform: translate3d(4px, -6px, 0) rotate(-3deg) scale(1.03);
+}
+
+/* STRIKE STATE: Dagger pierces the Calling Card! */
+.cc-intro.is-piercing .cc-dagger-wrap {
+  animation: none;
+  transform: translate3d(-58px, 64px, 0) rotate(-7deg) scale(0.94);
+  transition: transform 130ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.cc-intro.is-piercing .cc-card-wrap {
+  animation: cardImpactShake 240ms linear 90ms both;
+}
+
+.cc-intro.is-piercing .cc-impact-burst {
+  animation: burstPop 300ms var(--ease-snap) 95ms forwards;
+}
+
+.cc-intro.is-piercing .cc-impact-wave {
+  animation: waveBoom 340ms var(--ease-snap) 95ms forwards;
+}
+
+.cc-intro.is-piercing .cc-reticle,
+.cc-intro.is-piercing .cc-hint-pill {
+  opacity: 0;
+  transition: opacity 100ms ease-out;
+}
+
+@keyframes cardImpactShake {
+  0%   { transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(0.96); }
+  25%  { transform: perspective(1100px) rotateX(21deg) rotateY(-3deg) rotateZ(-4deg) translate(-7px, 5px) scale(0.97); }
+  55%  { transform: perspective(1100px) rotateX(17deg) rotateY(-6deg) rotateZ(-7deg) translate(6px, -4px) scale(0.99); }
+  100% { transform: perspective(1100px) rotateX(18deg) rotateY(-5deg) rotateZ(-6deg) scale(1); }
+}
+
+@keyframes burstPop {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.25) rotate(-18deg); }
+  55%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(8deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42) rotate(14deg); }
+}
+
+@keyframes waveBoom {
+  0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(5.2); }
+}
+
+/* Subtle Understated Hint Tag Below Calling Card */
+.cc-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  background: rgba(10, 10, 12, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  transform: skewX(-12deg);
+  transition: border-color 160ms var(--ease-snap), color 160ms var(--ease-snap);
+}
+
+.cc-stage-btn:hover .cc-hint-pill {
+  border-color: var(--p5-white);
+  color: var(--p5-white);
+}
+
+.cc-hint-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--p5-red);
+  transform: rotate(45deg);
+  animation: hintBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes hintBlink {
+  0%, 100% { opacity: 0.35; transform: rotate(45deg) scale(0.85); }
+  50%      { opacity: 1; transform: rotate(45deg) scale(1.18); }
 }
 
 .container {
@@ -993,81 +1303,340 @@ body.drawer-open {
   border-radius: 10px;
 }
 
-/* Interactive Playgrounds inside P5 Frames */
-.stage-frame {
-  position: relative;
+/* Project Tech Spec Chips (compact Persona angled tags) */
+.project-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.project-specs span {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--p5-charcoal);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--p5-white);
+  transform: skewX(-10deg);
+}
+
+/* ---------- PROJECT 1: LISSE MACOS STUDIO SHOWCASE ---------- */
+.lisse-studio {
   border: 3px solid var(--p5-white);
+  background: #0d1018;
+  box-shadow: 8px 8px 0 #000000;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  box-shadow: 7px 7px 0 #000000;
 }
 
-.lisse-stage {
-  background: #101118;
-  cursor: none;
+.mac-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #171b26;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.16);
 }
 
-.lisse-canvas,
-.snow-canvas {
-  width: 100%;
-  height: 100%;
+.mac-lights {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mac-lights span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   display: block;
 }
 
-.p5-segmented {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%) skewX(-12deg);
-  display: inline-flex;
-  padding: 3px;
-  background: var(--p5-black);
-  border: 2px solid var(--p5-white);
-  box-shadow: 4px 4px 0 var(--p5-red);
-  cursor: auto;
+.mac-lights span:nth-child(1) { background: #ff5f57; }
+.mac-lights span:nth-child(2) { background: #febc2e; }
+.mac-lights span:nth-child(3) { background: #28c840; }
+
+.mac-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--p5-muted);
+  text-transform: uppercase;
 }
 
-.seg-option {
+.mac-spec {
+  padding: 2px 8px;
+  background: var(--p5-red);
+  color: var(--p5-white);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  transform: skewX(-10deg);
+}
+
+.lisse-backdrop {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  background: linear-gradient(140deg, #0f1628 0%, #191d36 52%, #13111c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lisse-color-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.72;
+  transition: transform 320ms var(--ease-snap), opacity 320ms var(--ease-snap);
+}
+
+.orb-1 {
+  width: 190px;
+  height: 190px;
+  top: -20px;
+  left: 14%;
+  background: #2563eb;
+}
+
+.orb-2 {
+  width: 180px;
+  height: 180px;
+  bottom: -24px;
+  right: 16%;
+  background: #e60012;
+}
+
+.orb-3 {
+  width: 130px;
+  height: 130px;
+  top: 24%;
+  right: 32%;
+  background: #00e5ff;
+  opacity: 0.55;
+}
+
+.lisse-studio[data-mat="metal"] .orb-1 { background: #64748b; }
+.lisse-studio[data-mat="metal"] .orb-2 { background: #334155; }
+.lisse-studio[data-mat="metal"] .orb-3 { background: #94a3b8; opacity: 0.45; }
+
+.lisse-studio[data-mat="clay"] .orb-1 { background: #c2410c; }
+.lisse-studio[data-mat="clay"] .orb-2 { background: #9f1239; }
+.lisse-studio[data-mat="clay"] .orb-3 { background: #f59e0b; opacity: 0.45; }
+
+.lisse-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.lisse-macro-wrap {
+  position: relative;
+  z-index: 2;
+  width: 138px;
+  height: 138px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms var(--ease-snap);
+}
+
+.lisse-studio:hover .lisse-macro-wrap {
+  transform: scale(1.07) rotate(-4deg);
+}
+
+.lisse-macro-wrap.is-morphing {
+  animation: macroMorphPop 260ms var(--ease-snap);
+}
+
+@keyframes macroMorphPop {
+  0%   { transform: scale(0.76) rotate(8deg); opacity: 0.65; }
+  65%  { transform: scale(1.1) rotate(-3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.lisse-macro-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lisse-macro-path {
+  fill: url(#lisseGradGlass);
+  stroke: rgba(255, 255, 255, 0.96);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  transition: fill 200ms var(--ease-snap), stroke 200ms var(--ease-snap);
+}
+
+.lisse-studio[data-mat="metal"] .lisse-macro-path {
+  fill: url(#lisseGradMetal);
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+.lisse-studio[data-mat="clay"] .lisse-macro-path {
+  fill: url(#lisseGradClay);
+  stroke: #7f2b26;
+}
+
+.lisse-readout {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 3;
+}
+
+.lisse-readout-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(10, 10, 12, 0.86);
+  border: 2px solid var(--p5-white);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--p5-white);
+  transform: skewX(-10deg);
+}
+
+.lisse-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--p5-black);
+  border-top: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.lisse-control-group {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--p5-charcoal);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transform: skewX(-10deg);
+}
+
+.studio-tab {
   border: 0;
   background: transparent;
   color: var(--p5-muted);
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 5px 15px;
+  padding: 5px 12px;
   cursor: pointer;
   transition: background-color 140ms var(--ease-snap), color 140ms var(--ease-snap);
 }
 
-.seg-option:hover {
+.studio-tab:hover {
   color: var(--p5-white);
 }
 
-.seg-option.is-active {
+.studio-tab.is-active {
   background: var(--p5-red);
   color: var(--p5-white);
 }
 
-.snow-stage {
-  background: linear-gradient(155deg, #d7edf7 0%, #eef7fb 62%, #ffffff 100%);
-  cursor: crosshair;
+.lisse-shape-group .studio-tab.is-active {
+  background: var(--p5-white);
+  color: var(--p5-black);
 }
 
-.stage-caption {
+/* ---------- PROJECT 2: SNOWBALL AUTHENTIC IPHONE SHOWCASE ---------- */
+.snowball-showcase {
+  position: relative;
+  min-height: 410px;
+  background: #0f1722;
+  border: 3px solid var(--p5-white);
+  box-shadow: 8px 8px 0 #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 24px;
+  overflow: hidden;
+}
+
+.snowball-backdrop-slash {
   position: absolute;
-  left: 14px;
-  bottom: 12px;
-  margin: 0;
-  padding: 4px 10px;
-  background: var(--p5-black);
-  border: 2px solid var(--p5-white);
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--p5-white);
-  transform: skewX(-10deg);
+  inset: -12% -10%;
+  background: linear-gradient(135deg, #1b4b60 0%, #0d2230 56%, var(--p5-red) 56.5%, var(--p5-red-deep) 100%);
+  opacity: 0.92;
   pointer-events: none;
 }
+
+.snowball-starburst {
+  position: absolute;
+  right: -95px;
+  bottom: -85px;
+  width: 310px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.snowball-phone-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(210px, 56%);
+  transform: rotate(-3.5deg);
+  transition: transform 240ms var(--ease-snap);
+}
+
+.snowball-showcase:hover .snowball-phone-wrap {
+  transform: rotate(0deg) scale(1.035);
+}
+
+.snowball-mockup-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(12px 16px 0 rgba(0, 0, 0, 0.72));
+}
+
+.snowball-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.snow-callout {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  background: var(--p5-black);
+  border: 2px solid var(--p5-white);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.07em;
+  color: var(--p5-white);
+  box-shadow: 4px 4px 0 var(--p5-red);
+}
+
+.sc-k {
+  padding: 1px 5px;
+  background: var(--p5-red);
+  font-size: 0.74rem;
+}
+
+.sc-1 { top: 18px; left: 16px; transform: skewX(-10deg) rotate(-3deg); }
+.sc-2 { top: 44%; right: 14px; transform: skewX(-10deg) rotate(3deg); }
+.sc-3 { bottom: 18px; left: 18px; transform: skewX(-10deg) rotate(-2deg); box-shadow: 4px 4px 0 var(--p5-cyan); }
 
 /* ==========================================================================
    3. SKILLS SECTION — PERSONA 5 RPG EQUIP & SKILL MENU
@@ -1517,10 +2086,15 @@ body.drawer-open {
   gap: 18px;
 }
 
-.calling-card-seal-wrap {
+.calling-card-seal-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 
 .calling-card-seal {
@@ -1530,6 +2104,7 @@ body.drawer-open {
   transition: transform 240ms var(--ease-snap);
 }
 
+.calling-card-seal-btn:hover .calling-card-seal,
 .calling-card:hover .calling-card-seal {
   transform: rotate(7deg) scale(1.06);
 }
@@ -1743,8 +2318,70 @@ body.drawer-open {
     box-shadow: -8px 8px 0 var(--p5-red);
   }
 
-  .lisse-stage {
-    cursor: auto;
+  .cc-dagger-wrap {
+    top: -18%;
+    right: -10%;
+    width: min(215px, 52vw);
+  }
+
+  .cc-intro.is-piercing .cc-dagger-wrap {
+    transform: translate3d(-34px, 42px, 0) rotate(-7deg) scale(0.94);
+  }
+
+  .mac-chrome {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .mac-title {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .mac-spec {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lisse-macro-wrap {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 18px;
+  }
+
+  .lisse-controls {
+    justify-content: center;
+  }
+
+  .studio-tab {
+    padding: 5px 9px;
+    font-size: 0.8rem;
+  }
+
+  .snowball-showcase {
+    min-height: 360px;
+    padding: 24px 14px;
+  }
+
+  .snowball-phone-wrap {
+    width: 176px;
+  }
+
+  .snow-callout {
+    font-size: 0.74rem;
+    padding: 4px 8px;
+  }
+
+  .sc-2 {
+    top: auto;
+    bottom: 14px;
+    right: 12px;
+  }
+
+  .sc-3 {
+    bottom: 50px;
+    left: 12px;
   }
 
   .skills-section {

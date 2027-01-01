@@ -13,9 +13,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body class="intro-locked">
   <!-- Risograph Paper Grain Overlay -->
   <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       0. CALLING CARD INTRO — INTERACTIVE PERSONA 5 ENTRANCE
+       ================================================================ -->
+  <div class="cc-intro" id="callingCardIntro" role="dialog" aria-modal="true" aria-label="Portfolio Calling Card">
+    <div class="cc-intro-bg" aria-hidden="true"></div>
+
+    <div class="cc-intro-topbar">
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="it" aria-pressed="false">IT</button>
+      </div>
+    </div>
+
+    <button class="cc-stage-btn" id="ccStageBtn" type="button" aria-label="Click or tap the Calling Card to enter">
+      <span class="cc-card-wrap" id="ccCardWrap">
+        <img class="cc-card-img" src="assets/images/intro-calling-card.png" alt="Calling Card">
+
+        <!-- Ransom-Cutout Nameplate on Calling Card -->
+        <span class="cc-card-motto" aria-hidden="true">
+          <span class="cc-m-plain">FEL</span><span class="cc-m-cut">I</span><span class="cc-m-plain">CE</span>
+          <span class="cc-m-space"></span>
+          <span class="cc-m-plain">COL</span><span class="cc-m-cut cc-m-cut-dark">U</span><span class="cc-m-plain">CCI</span>
+        </span>
+
+        <!-- Subtle Pulsing Target Pinpoint Reticle -->
+        <span class="cc-reticle" aria-hidden="true">
+          <span class="cc-reticle-ring"></span>
+          <span class="cc-reticle-core"></span>
+        </span>
+
+        <!-- Impact Burst + Shockwave triggered on Strike -->
+        <img class="cc-impact-burst" src="assets/images/comic-burst.png" alt="" aria-hidden="true">
+        <span class="cc-impact-wave" aria-hidden="true"></span>
+      </span>
+
+      <!-- Inked Comic Dagger Aimed at the Calling Card -->
+      <span class="cc-dagger-wrap" id="ccDaggerWrap" aria-hidden="true">
+        <img class="cc-dagger-img" src="assets/images/intro-dagger.png" alt="">
+      </span>
+
+      <span class="cc-hint-pill">
+        <span class="cc-hint-dot" aria-hidden="true"></span>
+        <span data-i18n="intro.hint">Click or tap to break the seal</span>
+      </span>
+    </button>
+  </div>
 
   <!-- Jagged Scroll Progress Blade -->
   <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
@@ -140,7 +187,7 @@
     </section>
 
     <!-- ================================================================
-         2. PROJECTS SECTION — JAGGED EDITORIAL CARDS + LIVE PLAYGROUNDS
+         2. PROJECTS SECTION — AUTHORITATIVE MACOS & IOS SHOWCASES
          ================================================================ -->
     <section class="projects-section" id="projects">
       <div class="container">
@@ -149,31 +196,100 @@
             <h2 class="p5-heading">
               <span class="ransom-inline">P</span><span data-i18n="projects.headingRest">ROJECTS</span>
             </h2>
-            <span class="section-subtag" data-i18n="projects.tag">MISSION LOG · PLAYABLE DEMOS</span>
+            <span class="section-subtag" data-i18n="projects.tag">MISSION LOG · SHIPPED APPS</span>
           </div>
           <div class="p5-dialogue section-intro-box">
-            <p data-i18n="projects.intro">Native Swift software built to feel responsive under your hands. Try both playgrounds directly below.</p>
+            <p data-i18n="projects.intro">Native Swift software built with care for macOS and iOS. Inspect each app's craft, materials, and mechanics below.</p>
           </div>
         </header>
 
-        <!-- PROJECT 1: LISSE -->
+        <!-- PROJECT 1: LISSE — MACOS STUDIO INSPECTOR SHOWCASE -->
         <article class="project-card project-lisse reveal">
           <div class="project-stage-col">
-            <div class="stage-frame lisse-stage" id="lisseStage" data-mat="glass">
-              <canvas class="lisse-canvas" id="lisseCanvas" aria-label="Interactive Lisse cursor physics playground"></canvas>
+            <div class="lisse-studio" id="lisseStudio" data-mat="glass" data-shape="pointer">
+              <!-- macOS Window Chrome -->
+              <div class="mac-chrome">
+                <div class="mac-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="mac-title">Lisse · Swift 6 · 120Hz</span>
+                <span class="mac-spec" data-i18n="lisse.idleSpec">0% CPU IDLE</span>
+              </div>
 
-              <div class="p5-segmented" id="lisseMaterialTabs" role="tablist" aria-label="Lisse cursor material">
-                <button class="seg-option is-active" type="button" role="tab" aria-selected="true" data-mat="glass" data-i18n="lisse.mat.glass">Glass</button>
-                <button class="seg-option" type="button" role="tab" aria-selected="false" data-mat="metal" data-i18n="lisse.mat.metal">Metal</button>
-                <button class="seg-option" type="button" role="tab" aria-selected="false" data-mat="clay" data-i18n="lisse.mat.clay">Clay</button>
+              <!-- Studio Backdrop + Real Sculpted Cursor Macro Display -->
+              <div class="lisse-backdrop">
+                <div class="lisse-color-orbs" aria-hidden="true">
+                  <span class="orb orb-1"></span>
+                  <span class="orb orb-2"></span>
+                  <span class="orb orb-3"></span>
+                </div>
+                <div class="lisse-grid-lines" aria-hidden="true"></div>
+
+                <div class="lisse-macro-wrap" id="lisseMacroWrap">
+                  <svg class="lisse-macro-svg" id="lisseMacroSvg" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lisseGradGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                        <stop offset="48%" stop-color="#8be9fd" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.54"/>
+                      </linearGradient>
+                      <linearGradient id="lisseGradMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="32%" stop-color="#cbd5e1"/>
+                        <stop offset="68%" stop-color="#7c8798"/>
+                        <stop offset="100%" stop-color="#b8c2d1"/>
+                      </linearGradient>
+                      <linearGradient id="lisseGradClay" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe7d6"/>
+                        <stop offset="55%" stop-color="#f2a68d"/>
+                        <stop offset="100%" stop-color="#cc6258"/>
+                      </linearGradient>
+                      <filter id="lisseDrop" x="-25%" y="-25%" width="150%" height="150%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.48"/>
+                      </filter>
+                    </defs>
+                    <path id="lisseMacroPath" class="lisse-macro-path" filter="url(#lisseDrop)" d="M36 16 L36 96 L56 78 L69 104 L82 97 L69 72 L94 71 Z"/>
+                  </svg>
+                </div>
+
+                <!-- Live Material & State Readout -->
+                <div class="lisse-readout">
+                  <span class="lisse-readout-tag" id="lisseStateTag">POINTER · 96 VERTICES</span>
+                </div>
+              </div>
+
+              <!-- Clean Studio Controls (Material + Shape Morph — Works on Desktop & Mobile!) -->
+              <div class="lisse-controls">
+                <div class="lisse-control-group" id="lisseMaterialTabs" role="tablist" aria-label="Lisse cursor material">
+                  <button class="studio-tab is-active" type="button" role="tab" aria-selected="true" data-mat="glass" data-i18n="lisse.mat.glass">Glass</button>
+                  <button class="studio-tab" type="button" role="tab" aria-selected="false" data-mat="metal" data-i18n="lisse.mat.metal">Metal</button>
+                  <button class="studio-tab" type="button" role="tab" aria-selected="false" data-mat="clay" data-i18n="lisse.mat.clay">Clay</button>
+                </div>
+
+                <div class="lisse-control-group lisse-shape-group" id="lisseShapeTabs" role="tablist" aria-label="Lisse cursor state">
+                  <button class="studio-tab is-active" type="button" role="tab" aria-selected="true" data-shape="pointer" data-i18n="lisse.shape.pointer">Pointer</button>
+                  <button class="studio-tab" type="button" role="tab" aria-selected="false" data-shape="hand" data-i18n="lisse.shape.hand">Hand</button>
+                  <button class="studio-tab" type="button" role="tab" aria-selected="false" data-shape="text" data-i18n="lisse.shape.text">Text</button>
+                  <button class="studio-tab" type="button" role="tab" aria-selected="false" data-shape="resize" data-i18n="lisse.shape.resize">Resize</button>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="project-info-col">
             <div class="project-ribbon-meta" data-i18n="lisse.meta">macOS 26+ · Open source · v1.0.1</div>
-            <h3 class="project-title">LISSE</h3>
+            <div class="app-lockup">
+              <div class="app-icon-frame">
+                <img class="app-icon" src="assets/images/lisse-icon.png" alt="Lisse app icon" width="60" height="60">
+              </div>
+              <h3 class="project-title">LISSE</h3>
+            </div>
             <p class="project-desc" data-i18n="lisse.desc">An elastic, Liquid Glass cursor for macOS written natively in Swift. Ninety-six aligned contour vertices melt smoothly between pointer, hand, text, and window resize states, pausing automatically at 0% CPU when still.</p>
+            <div class="project-specs">
+              <span>NSGlassEffectView</span>
+              <span>96-Vertex Morph</span>
+              <span data-i18n="lisse.specSigned">Notarized DMG</span>
+            </div>
             <div class="project-actions">
               <a class="p5-btn p5-btn-primary" href="https://github.com/felicolux/lisse/releases/latest" target="_blank" rel="noopener noreferrer">
                 <span class="p5-btn-label" data-i18n="lisse.cta">Download for macOS</span>
@@ -183,7 +299,7 @@
           </div>
         </article>
 
-        <!-- PROJECT 2: SNOWBALL -->
+        <!-- PROJECT 2: SNOWBALL — AUTHENTIC IPHONE MOCKUP SHOWCASE -->
         <article class="project-card project-snowball reveal">
           <div class="project-info-col">
             <div class="project-ribbon-meta" data-i18n="snowball.meta">iOS · App Store</div>
@@ -194,6 +310,12 @@
               <h3 class="project-title">SNOWBALL:<br>TILT PUZZLE</h3>
             </div>
             <p class="project-desc" data-i18n="snowball.desc">A minimalist physics puzzle built around your iPhone's gyroscope and microphone. Roll, grow, melt, jump, and blow your way across handcrafted snowy courses.</p>
+            <div class="project-specs">
+              <span>SpriteKit</span>
+              <span>CoreMotion</span>
+              <span>CoreHaptics</span>
+              <span data-i18n="snowball.specFree">12 Free Levels</span>
+            </div>
             <div class="project-actions">
               <a class="p5-btn p5-btn-primary" href="https://apps.apple.com/app/id6847084988" target="_blank" rel="noopener noreferrer">
                 <span class="p5-btn-label" data-i18n="snowball.cta">Download on the App Store</span>
@@ -204,9 +326,28 @@
           </div>
 
           <div class="project-stage-col">
-            <div class="stage-frame snow-stage" id="snowStage">
-              <canvas class="snow-canvas" id="snowCanvas" aria-label="Interactive Snowball physics tilt arena"></canvas>
-              <p class="stage-caption" data-i18n="snowball.caption">Move across the ice to roll the snowball</p>
+            <div class="snowball-showcase">
+              <div class="snowball-backdrop-slash" aria-hidden="true"></div>
+              <img class="snowball-starburst" src="assets/images/starburst-collage.png" alt="" aria-hidden="true">
+
+              <div class="snowball-phone-wrap">
+                <img class="snowball-mockup-img" src="assets/images/snowball-mockup.png" alt="Snowball: Tilt Puzzle running on iPhone">
+              </div>
+
+              <div class="snowball-callouts" aria-hidden="true">
+                <div class="snow-callout sc-1">
+                  <span class="sc-k">01</span>
+                  <span data-i18n="snowball.c1">TILT GRAVITY</span>
+                </div>
+                <div class="snow-callout sc-2">
+                  <span class="sc-k">02</span>
+                  <span data-i18n="snowball.c2">GROW &amp; SMASH</span>
+                </div>
+                <div class="snow-callout sc-3">
+                  <span class="sc-k">03</span>
+                  <span data-i18n="snowball.c3">MIC BREEZE</span>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -230,7 +371,6 @@
         </header>
 
         <div class="rpg-menu reveal">
-          <!-- Left: Skewed Persona 5 Command List -->
           <div class="rpg-categories" role="tablist" aria-label="Skill categories">
             <button class="rpg-cat-btn is-active" type="button" role="tab" aria-selected="true" data-cat="apple">
               <span class="rpg-cat-sigil" aria-hidden="true">◆</span>
@@ -250,20 +390,17 @@
             </button>
           </div>
 
-          <!-- Right: Persona 5 Equipment Panel + Dynamic Dialogue Box -->
           <div class="rpg-panel">
             <div class="rpg-panel-header">
               <span class="rpg-panel-title" id="rpgPanelTitle">APPLE &amp; NATIVE</span>
               <span class="rpg-panel-hint" data-i18n="skills.hint">SELECT A SKILL TO INSPECT</span>
             </div>
 
-            <div class="rpg-skill-grid" id="rpgSkillGrid" role="tabpanel">
-              <!-- Populated dynamically by home.js for instant EN/IT switching -->
-            </div>
+            <div class="rpg-skill-grid" id="rpgSkillGrid" role="tabpanel"></div>
 
             <div class="p5-dialogue rpg-dialogue" id="rpgDialogue">
               <span class="rpg-speaker" id="rpgSpeaker">SWIFT</span>
-              <p id="rpgComment">Primary language for shipping native macOS and iOS apps with smooth 120Hz motion.</p>
+              <p id="rpgComment">Primary language used to build and ship Lisse (macOS) and Snowball: Tilt Puzzle (iOS).</p>
             </div>
           </div>
         </div>
@@ -277,7 +414,6 @@
       <img class="section-slash-decal story-top-slash" src="assets/images/halftone-slash.png" alt="" aria-hidden="true">
 
       <div class="container story-grid">
-        <!-- Left: Sticky Character Presentation Plaque -->
         <aside class="character-plaque reveal">
           <div class="plaque-frame">
             <div class="plaque-top">
@@ -315,7 +451,6 @@
           </div>
         </aside>
 
-        <!-- Right: Scroll-Driven Dossier Timeline -->
         <div class="chapter-list" id="chapterList">
           <div class="chapter-rail" aria-hidden="true">
             <div class="chapter-rail-fill" id="chapterRailFill"></div>
@@ -386,9 +521,9 @@
             </div>
           </div>
 
-          <div class="calling-card-seal-wrap" aria-hidden="true">
-            <img class="calling-card-seal" src="assets/images/calling-card-seal.png" alt="">
-          </div>
+          <button class="calling-card-seal-btn" id="replayIntroBtn" type="button" title="Replay Calling Card">
+            <img class="calling-card-seal" src="assets/images/calling-card-seal.png" alt="Replay Calling Card intro">
+          </button>
         </div>
       </div>
     </section>
