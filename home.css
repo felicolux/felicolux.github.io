@@ -910,40 +910,20 @@ body.intro-locked {
   }
 }
 
-.hero-subtitle-ribbon {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 8px 20px;
-  background: var(--p5-red);
-  border: 3px solid var(--p5-white);
-  transform: skewX(-12deg) rotate(-1.5deg);
-  box-shadow: 6px 6px 0 #000000;
-}
-
-.hero-subtitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--p5-white);
-  transform: skewX(12deg);
-}
-
 .hero-bio-box {
-  margin-top: 22px;
-  max-width: 560px;
+  margin-top: 28px;
+  max-width: 520px;
 }
 
 .hero-actions {
-  margin-top: 28px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 18px;
 }
 
-/* Right Hero Visual Stage: Original Stylized Mask + Radial Battle Command Tags */
+/* Right Hero Visual Stage: Clean Original Mask + Burst */
 .hero-right {
   position: relative;
   z-index: 3;
@@ -983,33 +963,6 @@ body.intro-locked {
   height: auto;
   filter: drop-shadow(10px 12px 0 rgba(0, 0, 0, 0.85));
 }
-
-.radial-tag {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: var(--p5-black);
-  border: 2.5px solid var(--p5-white);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  color: var(--p5-white);
-  box-shadow: 5px 5px 0 var(--p5-red);
-}
-
-.radial-key {
-  background: var(--p5-red);
-  color: var(--p5-white);
-  padding: 1px 6px;
-  font-size: 0.85rem;
-}
-
-.tag-1 { top: 8%;    left: -6%;  transform: rotate(-11deg) skewX(-10deg); }
-.tag-2 { bottom: 16%; left: -2%; transform: rotate(6deg) skewX(-10deg); }
-.tag-3 { top: 20%;   right: -4%; transform: rotate(9deg) skewX(-10deg); box-shadow: 5px 5px 0 var(--p5-cyan); }
 
 .section-slash-decal {
   position: absolute;
@@ -1051,43 +1004,16 @@ body.intro-locked {
   pointer-events: none;
 }
 
-.section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 56px;
+.section-title-solo {
+  margin-bottom: 48px;
 }
 
-.section-title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.section-subtag {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 4px 12px;
-  background: var(--p5-white);
-  color: var(--p5-black);
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  letter-spacing: 0.09em;
-  transform: skewX(-12deg);
-  box-shadow: 4px 4px 0 var(--p5-red);
-}
-
-.section-subtag-dark {
-  background: var(--p5-black);
-  color: var(--p5-white);
-  border: 2px solid var(--p5-white);
-  box-shadow: 4px 4px 0 #000000;
-}
-
-.section-intro-box {
-  max-width: 470px;
+.project-meta-plain {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--p5-red);
+  letter-spacing: 0.04em;
 }
 
 /* Irregular Asymmetric Project Cards */
@@ -1645,9 +1571,8 @@ body.intro-locked {
 
 .rpg-skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
 }
 
 .rpg-skill-item {
@@ -1655,13 +1580,12 @@ body.intro-locked {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: 6px;
+  padding: 16px 18px;
   background: var(--p5-charcoal);
   border: 2.5px solid var(--p5-gray);
   color: var(--p5-white);
   text-align: left;
-  cursor: pointer;
   transform: skewX(-6deg);
   transition: transform 140ms var(--ease-snap),
               background-color 140ms var(--ease-snap),
@@ -1670,65 +1594,23 @@ body.intro-locked {
 }
 
 .rpg-skill-item:hover {
-  border-color: var(--p5-white);
-  transform: skewX(-6deg) translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--p5-red);
-}
-
-.rpg-skill-item.is-selected {
   background: var(--p5-red);
   border-color: var(--p5-white);
   transform: skewX(-6deg) translate(-3px, -3px);
   box-shadow: 6px 6px 0 var(--p5-white);
 }
 
-.rpg-skill-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 8px;
-}
-
 .rpg-skill-name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.32rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--p5-white);
 }
 
-.rpg-skill-rank {
-  display: inline-block;
-  padding: 2px 7px;
-  background: var(--p5-black);
-  border: 1.5px solid var(--p5-white);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--p5-yellow);
-  text-transform: uppercase;
-}
-
 .rpg-skill-sub {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.82);
-}
-
-.rpg-dialogue {
-  box-shadow: 6px 6px 0 var(--p5-red);
-}
-
-.rpg-speaker {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 10px;
-  background: var(--p5-red);
-  color: var(--p5-white);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  transform: skewX(-10deg);
 }
 
 /* ==========================================================================
@@ -1866,29 +1748,12 @@ body.intro-locked {
   box-shadow: 11px 11px 0 var(--p5-red);
 }
 
-.dossier-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-bottom: 12px;
-}
-
-.dossier-badge {
-  display: inline-block;
-  padding: 3px 11px;
-  background: var(--p5-red);
-  color: var(--p5-white);
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  letter-spacing: 0.08em;
-  transform: skewX(-12deg);
-}
-
-.dossier-meta {
-  font-size: 0.88rem;
+.dossier-meta-line {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--p5-yellow);
+  color: var(--p5-red);
+  letter-spacing: 0.04em;
 }
 
 .dossier-card h3 {
@@ -1902,7 +1767,7 @@ body.intro-locked {
   transform: skewX(-6deg);
 }
 
-.dossier-card p {
+.dossier-card p:not(.dossier-meta-line) {
   margin: 0;
   color: var(--p5-muted);
   font-size: 0.98rem;
@@ -1942,29 +1807,24 @@ body.intro-locked {
   transform: rotate(-0.8deg);
 }
 
-.calling-card-kicker {
-  display: inline-block;
+.calling-card-title {
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
   margin-bottom: 16px;
-  padding: 5px 14px;
-  background: var(--p5-red);
-  color: var(--p5-white);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.1em;
-  transform: skewX(-12deg);
-  box-shadow: 4px 4px 0 var(--p5-white);
 }
 
-.calling-card-title {
-  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
-  margin-bottom: 18px;
+.calling-card-email {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  letter-spacing: 0.04em;
+  color: var(--p5-white);
 }
 
 .calling-card-copy {
   margin: 0 0 28px;
-  font-size: 1.05rem;
-  color: #e6e8f0;
-  max-width: 52ch;
+  font-size: 1rem;
+  color: var(--p5-muted);
+  max-width: 46ch;
 }
 
 .contact-actions {

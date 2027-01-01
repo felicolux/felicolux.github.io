@@ -1,29 +1,22 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- 0. Full EN / IT Localization + RPG Skills Data (100% Verified Facts) ----------
+  // ---------- 0. Full EN / IT Localization + Concrete Skills Data ----------
   const TRANSLATIONS = {
     en: {
-      "meta.description": "Felice Colucci, Computer Engineering student at Federico II and Apple Developer Academy learner in Naples building playful native apps.",
+      "meta.description": "Felice Colucci — Computer Engineering student at Federico II and Apple Developer Academy learner in Naples.",
       "aria.nav": "Primary",
       "aria.lang": "Language selector",
       "aria.lisseTabs": "Lisse cursor material",
       "aria.lisseShapes": "Lisse cursor state",
       "nav.projects": "Projects",
       "nav.skills": "Skills",
-      "nav.story": "Story",
+      "nav.story": "About",
       "nav.contact": "Contact",
-      "nav.menu": "MENU",
-      "nav.commandSelect": "COMMAND SELECT",
-      "hero.nameplate": "NAPLES · FEDERICO II · APPLE DEVELOPER ACADEMY",
-      "hero.subtitle": "Playful software built in Naples.",
-      "hero.copy": "I'm Felice Colucci, a Computer Engineering student at Federico II and Apple Developer Academy learner crafting tactile apps inspired by great games.",
-      "hero.cta": "Explore my projects",
-      "hero.contactCta": "Send a calling card",
+      "hero.copy": "Computer Engineering student at Federico II and Apple Developer Academy learner in Naples. I build native apps for macOS and iOS.",
+      "hero.cta": "Projects",
+      "hero.contactCta": "Contact",
       "projects.headingRest": "ROJECTS",
-      "projects.tag": "MISSION LOG · SHIPPED APPS",
-      "projects.intro": "Native Swift software built with care for macOS and iOS. Inspect each app's craft, materials, and mechanics below.",
-      "lisse.idleSpec": "0% CPU IDLE",
       "lisse.mat.glass": "Glass",
       "lisse.mat.metal": "Metal",
       "lisse.mat.clay": "Clay",
@@ -31,64 +24,46 @@
       "lisse.shape.hand": "Hand",
       "lisse.shape.text": "Text",
       "lisse.shape.resize": "Resize",
-      "lisse.specSigned": "Notarized DMG",
-      "lisse.meta": "macOS 26+ · Open source · v1.0.1",
-      "lisse.desc": "An elastic, Liquid Glass cursor for macOS written natively in Swift. Ninety-six aligned contour vertices melt smoothly between pointer, hand, text, and window resize states, pausing automatically at 0% CPU when still.",
+      "lisse.desc": "A native Swift macOS app that replaces the system pointer with a Liquid Glass, Metal, or Clay cursor. It morphs across pointer, hand, text, and resize states at 120Hz and pauses completely when idle.",
       "lisse.cta": "Download for macOS",
-      "lisse.source": "View source on GitHub",
-      "snowball.meta": "iOS · App Store",
-      "snowball.desc": "A minimalist physics puzzle built around your iPhone's gyroscope and microphone. Roll, grow, melt, jump, and blow your way across handcrafted snowy courses.",
-      "snowball.specFree": "12 Free Levels",
-      "snowball.c1": "TILT GRAVITY",
-      "snowball.c2": "GROW & SMASH",
-      "snowball.c3": "MIC BREEZE",
-      "snowball.cta": "Download on the App Store",
-      "snowball.more": "Learn more",
+      "lisse.source": "Source on GitHub",
+      "snowball.desc": "A physics puzzle game for iPhone played with the gyroscope and microphone. Tilt to roll, collect snow to grow, melt through narrow gaps, and blow to trigger a breeze. 12 free levels, no ads.",
+      "snowball.cta": "Download on App Store",
+      "snowball.more": "Details",
       "snowball.support": "Support",
-      "skills.headingRest": "KILLS & EQUIP",
-      "skills.tag": "RPG LOADOUT · VERIFIED TOOLKIT",
+      "skills.headingRest": "KILLS",
       "skills.cat.apple": "Apple & Native",
-      "skills.cat.web": "Web & Core",
-      "skills.cat.qa": "Game QA & Tools",
+      "skills.cat.web": "Web & Tools",
+      "skills.cat.qa": "Game QA",
       "skills.cat.languages": "Languages",
-      "skills.hint": "SELECT A SKILL TO INSPECT",
-      "story.code": "DOSSIER · FILE 01",
-      "story.headingRest": "EYOND THE CODE",
-      "story.stat1k": "BASE",
-      "story.stat1v": "Naples, IT",
-      "story.stat2k": "DEGREE",
-      "story.stat2v": "Computer Eng. @ Federico II",
+      "story.firstLetter": "A",
+      "story.headingRest": "BOUT",
+      "story.stat1k": "LOCATION",
+      "story.stat1v": "Naples, Italy",
+      "story.stat2k": "UNIVERSITY",
+      "story.stat2v": "Computer Eng. · Federico II",
       "story.stat3k": "ACADEMY",
       "story.stat4k": "DIPLOMA",
-      "story.intro": "Good software borrows its energy from everything outside the IDE: the worlds you explore, the stories that linger, and the places that push you out of your comfort zone.",
-      "story.c1.badge": "2025 – PRESENT",
-      "story.c1.meta": "Naples · Federico II & Apple Developer Academy",
-      "story.c1.title": "Two classrooms, one obsession",
-      "story.c1.body": "I study Computer Engineering at Università degli Studi di Napoli Federico II while training at the Apple Developer Academy. One gives me the systems thinking behind low-level performance; the other pushes me to ship native Swift apps with care.",
-      "story.c2.badge": "GAME CRAFT",
-      "story.c2.meta": "Zelda · Bloodborne · Persona · The Last of Us Part II",
-      "story.c2.title": "Discovery, feel, and coherence",
-      "story.c2.body": "Video games shape how I think about interaction. I love the quiet thrill of exploration in Zelda, Bloodborne, and soulslikes, the tight ludonarrative coherence of The Last of Us Part II, and how Persona turns even a menu transition into a bold visual statement.",
-      "story.c3.badge": "VISUAL DIET",
-      "story.c3.meta": "Vinland Saga · JoJo · Attack on Titan · Evangelion",
-      "story.c3.title": "Stories that stay with you",
-      "story.c3.body": "Outside games, anime and manga are a huge part of my visual and narrative diet. I gravitate toward works with unmistakable identity and emotional weight: from the slow redemption of Vinland Saga and the psychological tension of Evangelion and Attack on Titan to the fearless style of JoJo.",
-      "story.c4.badge": "2023 – 2025",
-      "story.c4.meta": "Cape Town · Salamanca · Lisbon",
-      "story.c4.title": "A year in South Africa",
-      "story.c4.body": "In 2023 an Intercultura scholarship took me to Cape Town for a full exchange year, followed by study and work stints in Spain and Portugal. Living far from home taught me to adapt fast, stay curious, and look at familiar problems from a different angle.",
-      "contact.kicker": "CALLING CARD · TAKE ACTION",
-      "contact.firstLetter": "L",
-      "contact.headingRest": "ET'S MAKE SOMETHING WORTH PLAYING WITH.",
-      "contact.copy": "Always happy to talk about Swift, macOS and iOS engineering, internships, or your favorite soulslike boss.",
-      "contact.copyBtn": "Copy felicolux@gmail.com",
-      "contact.copied": "Copied felicolux@gmail.com",
-      "contact.mail": "Open mail app",
+      "story.c1.meta": "2025 – Present · Naples",
+      "story.c1.title": "Federico II & Apple Developer Academy",
+      "story.c1.body": "I'm studying Computer Engineering at Università degli Studi di Napoli Federico II alongside the Apple Developer Academy. University covers computer science and systems fundamentals; the Academy is where I design and ship native Swift apps.",
+      "story.c2.title": "Video games",
+      "story.c2.body": "Games are a big part of why I care about how software feels. I love the sense of exploration in Zelda, Bloodborne, and soulslikes, the ludonarrative coherence of The Last of Us Part II, and the unapologetic UI style of Persona.",
+      "story.c3.title": "Anime & Manga",
+      "story.c3.body": "I also read manga and watch anime. My favorites include Vinland Saga, JoJo's Bizarre Adventure, Attack on Titan, and Evangelion.",
+      "story.c4.meta": "2023 – 2025 · Cape Town · Salamanca · Lisbon",
+      "story.c4.title": "Time abroad",
+      "story.c4.body": "In 2023 I spent an exchange year in Cape Town, South Africa on an Intercultura scholarship, followed by short study and work experiences in Salamanca and Lisbon.",
+      "contact.headingRest": "ONTACT",
+      "contact.copy": "For projects, internships, or a quick hello.",
+      "contact.copyBtn": "Copy email",
+      "contact.copied": "Email copied",
+      "contact.mail": "Send email",
       "footer.copy": "© 2027 Felice Colucci · Naples, Italy",
       "footer.top": "Back to top ↑"
     },
     it: {
-      "meta.description": "Felice Colucci, studente di Ingegneria Informatica alla Federico II e learner all'Apple Developer Academy di Napoli. Sviluppo app native per macOS e iOS.",
+      "meta.description": "Felice Colucci — Studente di Ingegneria Informatica alla Federico II e learner all'Apple Developer Academy di Napoli.",
       "aria.nav": "Navigazione principale",
       "aria.lang": "Selettore lingua",
       "aria.lisseTabs": "Materiale del cursore Lisse",
@@ -97,17 +72,10 @@
       "nav.skills": "Skills",
       "nav.story": "Chi sono",
       "nav.contact": "Contatti",
-      "nav.menu": "MENU",
-      "nav.commandSelect": "SELEZIONE COMANDO",
-      "hero.nameplate": "NAPOLI · FEDERICO II · APPLE DEVELOPER ACADEMY",
-      "hero.subtitle": "App e codice nati a Napoli.",
-      "hero.copy": "Sono Felice Colucci: studio Ingegneria Informatica alla Federico II, sono learner all'Apple Developer Academy e sviluppo app native ispirate ai videogiochi.",
-      "hero.cta": "Scopri i progetti",
-      "hero.contactCta": "Invia una Calling Card",
+      "hero.copy": "Studio Ingegneria Informatica alla Federico II e frequento l'Apple Developer Academy a Napoli. Sviluppo app native per macOS e iOS.",
+      "hero.cta": "Progetti",
+      "hero.contactCta": "Contatti",
       "projects.headingRest": "ROGETTI",
-      "projects.tag": "MISSIONI · APP PUBBLICATE",
-      "projects.intro": "App native in Swift curate nei dettagli per macOS e iOS. Esplora materiali, interfacce e meccaniche qui sotto.",
-      "lisse.idleSpec": "0% CPU DA FERMO",
       "lisse.mat.glass": "Vetro",
       "lisse.mat.metal": "Metallo",
       "lisse.mat.clay": "Argilla",
@@ -115,228 +83,82 @@
       "lisse.shape.hand": "Mano",
       "lisse.shape.text": "Testo",
       "lisse.shape.resize": "Ridim.",
-      "lisse.specSigned": "DMG Notarizzato",
-      "lisse.meta": "macOS 26+ · Open source · v1.0.1",
-      "lisse.desc": "Un cursore elastico in stile Liquid Glass per macOS, sviluppato in Swift nativo. Le forme si trasformano con fluidità tra puntatore, mano, selezione testo e ridimensionamento, azzerando il consumo di CPU quando il cursore è fermo.",
+      "lisse.desc": "Un'app macOS scritta in Swift che sostituisce il cursore di sistema con un puntatore in stile Liquid Glass, Metallo o Argilla. Cambia forma in modo fluido tra freccia, mano, testo e ridimensionamento a 120Hz e si ferma del tutto quando il mouse è fermo.",
       "lisse.cta": "Scarica per macOS",
       "lisse.source": "Codice su GitHub",
-      "snowball.meta": "iOS · App Store",
-      "snowball.desc": "Un puzzle game minimalista basato sulla fisica, che sfrutta giroscopio e microfono dell'iPhone. Rotola, cresci, sciogliti, salta e soffia per superare livelli innevati disegnati uno a uno.",
-      "snowball.specFree": "12 Livelli Gratis",
-      "snowball.c1": "GRAVITÀ TILT",
-      "snowball.c2": "CRESCI & ROMPI",
-      "snowball.c3": "SOFFIO MIC",
+      "snowball.desc": "Un puzzle game per iPhone basato su fisica, giroscopio e microfono. Inclina il telefono per rotolare, raccogli neve per ingrandirti, sciogliti nei passaggi stretti e soffia per creare una folata di vento. 12 livelli gratis, senza pubblicità.",
       "snowball.cta": "Scarica su App Store",
-      "snowball.more": "Scopri di più",
+      "snowball.more": "Dettagli",
       "snowball.support": "Supporto",
-      "skills.headingRest": "KILLS & EQUIP",
-      "skills.tag": "MENU RPG · STRUMENTI REALI",
+      "skills.headingRest": "KILLS",
       "skills.cat.apple": "Apple & Nativo",
-      "skills.cat.web": "Web & Basi",
-      "skills.cat.qa": "Game QA & Tool",
+      "skills.cat.web": "Web & Strumenti",
+      "skills.cat.qa": "Game QA",
       "skills.cat.languages": "Lingue",
-      "skills.hint": "SELEZIONA UNA SKILL PER I DETTAGLI",
-      "story.code": "DOSSIER · FILE 01",
-      "story.headingRest": "LTRE IL CODICE",
-      "story.stat1k": "BASE",
-      "story.stat1v": "Napoli, IT",
-      "story.stat2k": "LAUREA",
-      "story.stat2v": "Ing. Informatica @ Federico II",
+      "story.firstLetter": "C",
+      "story.headingRest": "HI SONO",
+      "story.stat1k": "CITTÀ",
+      "story.stat1v": "Napoli, Italia",
+      "story.stat2k": "UNIVERSITÀ",
+      "story.stat2v": "Ing. Informatica · Federico II",
       "story.stat3k": "ACADEMY",
       "story.stat4k": "DIPLOMA",
-      "story.intro": "Dietro un buon software c'è molto di ciò che vivi fuori dall'editor: i mondi che esplori, le storie che ti segnano e i posti che ti cambiano lo sguardo.",
-      "story.c1.badge": "2025 – OGGI",
-      "story.c1.meta": "Napoli · Federico II e Apple Developer Academy",
-      "story.c1.title": "Due aule, la stessa passione",
-      "story.c1.body": "Studio Ingegneria Informatica alla Federico II di Napoli e frequento l'Apple Developer Academy. L'università mi dà basi solide su sistemi e prestazioni; l'Academy mi spinge a curare il design e pubblicare app native in Swift.",
-      "story.c2.badge": "GAME CRAFT",
-      "story.c2.meta": "Zelda · Bloodborne · Persona · The Last of Us Part II",
-      "story.c2.title": "Scoperta, game feel e coerenza",
-      "story.c2.body": "I videogiochi influenzano tantissimo il mio modo di progettare le interfacce. Amo il senso di esplorazione e scoperta di Zelda, Bloodborne e dei soulslike, la forte coerenza ludo-narrativa di The Last of Us Part II e come Persona riesca a rendere memorabile perfino un semplice menu.",
-      "story.c3.badge": "IMMAGINARIO",
-      "story.c3.meta": "Vinland Saga · JoJo · Attack on Titan · Evangelion",
-      "story.c3.title": "Storie che lasciano il segno",
-      "story.c3.body": "Oltre ai videogiochi, seguo molto anime e manga. Mi colpiscono le opere con un'identità visiva fortissima e storie che non hanno paura di osare: dal percorso di Vinland Saga all'intensità di Evangelion e Attack on Titan, fino allo stile inconfondibile di JoJo.",
-      "story.c4.badge": "2023 – 2025",
-      "story.c4.meta": "Città del Capo · Salamanca · Lisbona",
-      "story.c4.title": "Un anno in Sudafrica",
-      "story.c4.body": "Nel 2023 una borsa di studio Intercultura mi ha portato a Città del Capo per un anno scolastico all'estero, a cui si sono aggiunte esperienze di studio e lavoro in Spagna e Portogallo. Vivere lontano da casa mi ha insegnato ad adattarmi in fretta e a guardare le cose da punti di vista diversi.",
-      "contact.kicker": "CALLING CARD · CONTATTI",
-      "contact.firstLetter": "C",
-      "contact.headingRest": "OSTRUIAMO QUALCOSA CHE VALGA LA PENA PROVARE.",
-      "contact.copy": "Scrivimi pure se ti va di parlare di Swift, sviluppo macOS e iOS, uno stage o del tuo boss preferito nei soulslike.",
-      "contact.copyBtn": "Copia felicolux@gmail.com",
+      "story.c1.meta": "2025 – Oggi · Napoli",
+      "story.c1.title": "Federico II & Apple Developer Academy",
+      "story.c1.body": "Studio Ingegneria Informatica alla Federico II di Napoli mentre frequento l'Apple Developer Academy. All'università costruisco le basi di informatica e sistemi; in Academy progetto e pubblico app native in Swift.",
+      "story.c2.title": "Videogiochi",
+      "story.c2.body": "I videogiochi sono uno dei motivi principali per cui curo il modo in cui reagisce un'interfaccia. Amo il senso di esplorazione di Zelda, Bloodborne e dei soulslike, la coerenza ludo-narrativa di The Last of Us Part II e lo stile visivo di Persona.",
+      "story.c3.title": "Anime & Manga",
+      "story.c3.body": "Seguo molto anche anime e manga. Tra i miei preferiti ci sono Vinland Saga, JoJo, Attack on Titan ed Evangelion.",
+      "story.c4.meta": "2023 – 2025 · Città del Capo · Salamanca · Lisbona",
+      "story.c4.title": "Esperienze all'estero",
+      "story.c4.body": "Nel 2023 ho trascorso un anno scolastico all'estero a Città del Capo, in Sudafrica, grazie a una borsa di studio Intercultura, seguito da brevi esperienze di studio e lavoro a Salamanca e Lisbona.",
+      "contact.headingRest": "ONTATTI",
+      "contact.copy": "Per progetti, stage o semplicemente per scrivermi.",
+      "contact.copyBtn": "Copia email",
       "contact.copied": "Email copiata",
-      "contact.mail": "Invia una mail",
+      "contact.mail": "Invia mail",
       "footer.copy": "© 2027 Felice Colucci · Napoli, Italia",
       "footer.top": "Torna su ↑"
     }
   };
 
-  // Verified RPG Skills Data (strictly grounded in CV + shipped projects)
+  // Concrete, verified skills (zero motivational filler sentences)
   const SKILLS_DATA = {
     apple: {
       title: { en: "APPLE & NATIVE", it: "APPLE & NATIVO" },
       items: [
-        {
-          name: "Swift",
-          rank: { en: "MAIN", it: "MAIN" },
-          sub: { en: "macOS & iOS", it: "macOS & iOS" },
-          note: {
-            en: "Primary language used to build and ship Lisse (macOS) and Snowball: Tilt Puzzle (iOS).",
-            it: "Linguaggio principale con cui ho sviluppato e pubblicato Lisse (macOS) e Snowball: Tilt Puzzle (iOS)."
-          }
-        },
-        {
-          name: "SwiftUI",
-          rank: { en: "CORE", it: "CORE" },
-          sub: { en: "Native UI & Controls", it: "UI Nativa" },
-          note: {
-            en: "Used for clean, tactile settings interfaces and responsive native Apple experiences.",
-            it: "Usato per interfacce pulite, reattive e coerenti con le linee guida native Apple."
-          }
-        },
-        {
-          name: "AppKit & QuartzCore",
-          rank: { en: "SYSTEM", it: "SISTEMA" },
-          sub: { en: "120Hz Overlays", it: "Overlay 120Hz" },
-          note: {
-            en: "Powers Lisse's low-level macOS window overlay, spring physics loop, and 0% idle CPU sleep.",
-            it: "Cuore di Lisse su macOS: overlay di sistema, fisica a molla a 120Hz e 0% di CPU da fermo."
-          }
-        },
-        {
-          name: "Sensors & Game Feel",
-          rank: { en: "iOS", it: "iOS" },
-          sub: { en: "Gyroscope & Mic", it: "Giroscopio & Mic" },
-          note: {
-            en: "Explored in Snowball: Tilt Puzzle using iPhone motion sensors and microphone input for physical puzzles.",
-            it: "Esplorato in Snowball: Tilt Puzzle usando giroscopio e microfono dell'iPhone per puzzle fisici."
-          }
-        }
+        { name: "Swift", sub: { en: "macOS & iOS", it: "macOS & iOS" } },
+        { name: "SwiftUI", sub: { en: "Native UI", it: "Interfacce native" } },
+        { name: "AppKit & QuartzCore", sub: { en: "WindowServer overlays · 120Hz", it: "Overlay di sistema · 120Hz" } },
+        { name: "SpriteKit & CoreMotion", sub: { en: "2D physics & sensors", it: "Fisica 2D & sensori" } },
+        { name: "CoreHaptics", sub: { en: "Tactile feedback", it: "Feedback aptico" } }
       ]
     },
     web: {
-      title: { en: "WEB & CORE", it: "WEB & BASI" },
+      title: { en: "WEB & TOOLS", it: "WEB & STRUMENTI" },
       items: [
-        {
-          name: "HTML & CSS",
-          rank: { en: "CORE", it: "CORE" },
-          sub: { en: "Layout & Motion", it: "Layout & Stile" },
-          note: {
-            en: "Web fundamentals applied to personal sites, GitHub Pages, and expressive CSS interfaces.",
-            it: "Fondamenti web applicati a siti personali, GitHub Pages e interfacce ad alto impatto visivo."
-          }
-        },
-        {
-          name: "JavaScript & Canvas",
-          rank: { en: "UI", it: "UI" },
-          sub: { en: "Interactive 2D", it: "2D Interattivo" },
-          note: {
-            en: "Drives interactive browser playgrounds, spring simulations, and lightweight scroll choreography.",
-            it: "Alimentano i playground interattivi del sito, le simulazioni fisiche e le animazioni allo scroll."
-          }
-        },
-        {
-          name: "Git & GitHub",
-          rank: { en: "DAILY", it: "OGNI GIORNO" },
-          sub: { en: "Releases & Pages", it: "Release & Pages" },
-          note: {
-            en: "Version control, open-source releases, signed macOS distribution, and static GitHub Pages deploys.",
-            it: "Versioning, release open source, distribuzione macOS firmata e deploy su GitHub Pages."
-          }
-        },
-        {
-          name: "Cisco IT Essentials",
-          rank: { en: "CERT", it: "CERT" },
-          sub: { en: "Hardware & ICT", it: "Hardware & ICT" },
-          note: {
-            en: "Certified ICT foundation earned alongside Computer Engineering coursework at Federico II.",
-            it: "Certificazione IT Essentials conseguita prima del percorso in Ingegneria Informatica alla Federico II."
-          }
-        }
+        { name: "HTML & CSS", sub: { en: "Static sites & layouts", it: "Siti statici & layout" } },
+        { name: "JavaScript & Canvas", sub: { en: "Interactive UI", it: "UI interattive" } },
+        { name: "Git & GitHub", sub: { en: "Versioning, Releases & Pages", it: "Versioning, Release & Pages" } },
+        { name: "Cisco IT Essentials", sub: { en: "Hardware & ICT certification", it: "Certificazione Hardware & ICT" } }
       ]
     },
     qa: {
-      title: { en: "GAME QA & TOOLS", it: "GAME QA & TOOL" },
+      title: { en: "GAME QA", it: "GAME QA" },
       items: [
-        {
-          name: "JIRA",
-          rank: { en: "QA", it: "QA" },
-          sub: { en: "Bug Tracking", it: "Bug Tracking" },
-          note: {
-            en: "Self-taught practice writing structured bug reports focused on gameplay consistency, UI glitches, and localization.",
-            it: "Pratica nella stesura di bug report strutturati su coerenza di gameplay, glitch UI ed errori di localizzazione."
-          }
-        },
-        {
-          name: "TestRail",
-          rank: { en: "BASIC", it: "BASE" },
-          sub: { en: "Test Cases", it: "Test Case" },
-          note: {
-            en: "Applied in personal QA practice projects to organize repeatable gameplay and interface test cases.",
-            it: "Usato in progetti personali di QA per organizzare test case replicabili su interfacce e giochi."
-          }
-        },
-        {
-          name: "Canva & Prezi",
-          rank: { en: "VISUAL", it: "VISUAL" },
-          sub: { en: "Presentations", it: "Presentazioni" },
-          note: {
-            en: "Used for visual storytelling, public speaking decks, and school/international summit presentations.",
-            it: "Usati per storytelling visivo, presentazioni in pubblico e progetti come NextGenAI."
-          }
-        },
-        {
-          name: "Camtasia",
-          rank: { en: "VIDEO", it: "VIDEO" },
-          sub: { en: "Video Editing", it: "Montaggio" },
-          note: {
-            en: "Video editing experience used for storytelling projects and app/presentation media.",
-            it: "Esperienza di montaggio video maturata su progetti narrativi e presentazioni."
-          }
-        }
+        { name: "JIRA", sub: { en: "Bug reports & issue tracking", it: "Bug report & issue tracking" } },
+        { name: "TestRail", sub: { en: "Test cases (practice projects)", it: "Test case (progetti pratici)" } },
+        { name: "Gameplay & UI QA", sub: { en: "Glitches, consistency & localization", it: "Glitch, coerenza & localizzazione" } }
       ]
     },
     languages: {
       title: { en: "LANGUAGES", it: "LINGUE" },
       items: [
-        {
-          name: "Italian",
-          rank: { en: "NATIVE", it: "MADRELINGUA" },
-          sub: { en: "Mother tongue", it: "Lingua madre" },
-          note: {
-            en: "Born and based in Naples, Italy.",
-            it: "Nato e cresciuto a Napoli."
-          }
-        },
-        {
-          name: "English",
-          rank: { en: "C1 / C2", it: "C1 / C2" },
-          sub: { en: "Reading C2 · Writing C1", it: "Lettura C2 · Scrittura C1" },
-          note: {
-            en: "Honed through a full exchange year in Cape Town, South Africa, and daily work at the Apple Developer Academy.",
-            it: "Affinato con un intero anno scolastico a Città del Capo in Sudafrica e nel lavoro quotidiano in Academy."
-          }
-        },
-        {
-          name: "Spanish",
-          rank: { en: "B1 / B2", it: "B1 / B2" },
-          sub: { en: "Independent", it: "Intermedio" },
-          note: {
-            en: "Strengthened during a 3-week study stay at Enforex in Salamanca, Spain.",
-            it: "Potenziato durante un soggiorno studio di 3 settimane presso Enforex a Salamanca, in Spagna."
-          }
-        },
-        {
-          name: "Japanese",
-          rank: { en: "A1", it: "A1" },
-          sub: { en: "Beginner", it: "Base" },
-          note: {
-            en: "Basic foundations sparked by a long-time passion for Japanese games, anime, and manga.",
-            it: "Prime basi nate dalla passione per videogiochi, anime e manga giapponesi."
-          }
-        }
+        { name: "Italian", sub: { en: "Native", it: "Madrelingua" } },
+        { name: "English", sub: { en: "Reading C2 · Listening & Writing C1", it: "Lettura C2 · Ascolto e Scrittura C1" } },
+        { name: "Spanish", sub: { en: "Reading B2 · Spoken B1", it: "Lettura B2 · Parlato B1" } },
+        { name: "Japanese", sub: { en: "A1", it: "A1" } }
       ]
     }
   };
@@ -1130,8 +952,6 @@
   // ---------- 2. RPG Skills Menu Renderer ----------
   const rpgPanelTitle = document.getElementById("rpgPanelTitle");
   const rpgSkillGrid = document.getElementById("rpgSkillGrid");
-  const rpgSpeaker = document.getElementById("rpgSpeaker");
-  const rpgComment = document.getElementById("rpgComment");
 
   function renderSkillMenu() {
     const cat = SKILLS_DATA[activeSkillCategory] || SKILLS_DATA.apple;
@@ -1145,45 +965,18 @@
       btn.setAttribute("aria-selected", String(isAct));
     });
 
-    if (activeSkillIndex >= cat.items.length) activeSkillIndex = 0;
-
     if (rpgSkillGrid) {
       rpgSkillGrid.innerHTML = "";
-      cat.items.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "rpg-skill-item" + (idx === activeSkillIndex ? " is-selected" : "");
-        btn.innerHTML = `
-          <span class="rpg-skill-top">
-            <span class="rpg-skill-name">${item.name}</span>
-            <span class="rpg-skill-rank">${item.rank[currentLang]}</span>
-          </span>
+      cat.items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "rpg-skill-item";
+        card.innerHTML = `
+          <span class="rpg-skill-name">${item.name}</span>
           <span class="rpg-skill-sub">${item.sub[currentLang]}</span>
         `;
-        btn.addEventListener("click", () => {
-          activeSkillIndex = idx;
-          updateSelectedSkillUI(cat);
-        });
-        btn.addEventListener("mouseenter", () => {
-          activeSkillIndex = idx;
-          updateSelectedSkillUI(cat);
-        });
-        rpgSkillGrid.appendChild(btn);
+        rpgSkillGrid.appendChild(card);
       });
     }
-
-    updateSelectedSkillUI(cat);
-  }
-
-  function updateSelectedSkillUI(cat) {
-    const selected = cat.items[activeSkillIndex] || cat.items[0];
-    if (rpgSkillGrid) {
-      rpgSkillGrid.querySelectorAll(".rpg-skill-item").forEach((el, idx) => {
-        el.classList.toggle("is-selected", idx === activeSkillIndex);
-      });
-    }
-    if (rpgSpeaker && selected) rpgSpeaker.textContent = selected.name.toUpperCase();
-    if (rpgComment && selected) rpgComment.textContent = selected.note[currentLang];
   }
 
   document.querySelectorAll(".rpg-cat-btn").forEach((btn) => {
@@ -1191,7 +984,6 @@
       const next = btn.dataset.cat;
       if (next && SKILLS_DATA[next]) {
         activeSkillCategory = next;
-        activeSkillIndex = 0;
         renderSkillMenu();
       }
     });
@@ -1215,11 +1007,9 @@
       if (val) el.textContent = val;
     });
 
-    // Update ransom initial letters that differ between EN and IT
-    const storyRansom = document.querySelector("#story .ransom-inline");
-    if (storyRansom) storyRansom.textContent = currentLang === "it" ? "O" : "B";
-    const contactFirst = document.getElementById("contactFirstLetter");
-    if (contactFirst) contactFirst.textContent = t("contact.firstLetter");
+    // Update ransom initial letter for About / Chi sono
+    const storyFirst = document.getElementById("storyFirstLetter");
+    if (storyFirst) storyFirst.textContent = t("story.firstLetter");
 
     const primaryNav = document.getElementById("primaryNav");
     if (primaryNav) primaryNav.setAttribute("aria-label", t("aria.nav"));
@@ -1423,7 +1213,7 @@
     let angle = 0;
 
     const stars = [
-      { x: 0.04, y: 0.22, r: 16, speed: 0.012, fill: "#ffffff", stroke: "#0a0a0c", desktopOnly: false },
+      { x: 0.04, y: 0.22, r: 16, speed: 0.012, fill: "#ffffff", stroke: "#0a0a0c", desktopOnly: true },
       { x: 0.48, y: 0.14, r: 12, speed: 0.014, fill: "#e60012", stroke: "#0a0a0c", desktopOnly: true },
       { x: 0.51, y: 0.86, r: 15, speed: -0.011, fill: "#ffffff", stroke: "#0a0a0c", desktopOnly: true },
       { x: 0.05, y: 0.86, r: 12, speed: -0.010, fill: "#e60012", stroke: "#ffffff", desktopOnly: true }
@@ -1522,43 +1312,20 @@
   const lisseStudio = document.getElementById("lisseStudio");
   const lisseMacroWrap = document.getElementById("lisseMacroWrap");
   const lisseMacroPath = document.getElementById("lisseMacroPath");
-  const lisseStateTag = document.getElementById("lisseStateTag");
 
   if (lisseStudio && lisseMacroPath) {
     const LISSE_SHAPES = {
-      pointer: {
-        d: "M36 16 L36 96 L56 78 L69 104 L82 97 L69 72 L94 71 Z",
-        label: { en: "POINTER · 96 VERTICES", it: "FRECCIA · 96 VERTICI" }
-      },
-      hand: {
-        d: "M52 16 C57 16 61 20 61 26 L61 48 L67 45 C72 44 76 47 76 52 L82 50 C87 50 91 54 91 60 L91 74 C91 92 78 104 60 104 C44 104 34 94 29 82 L22 68 C20 63 23 58 28 57 C33 56 37 59 41 64 L44 68 L44 26 C44 20 47 16 52 16 Z",
-        label: { en: "POINTING HAND · MORPH", it: "MANO · MORPH FLUIDO" }
-      },
-      text: {
-        d: "M42 18 L78 18 L78 28 L66 28 L66 92 L78 92 L78 102 L42 102 L42 92 L54 92 L54 28 L42 28 Z",
-        label: { en: "I-BEAM TEXT · MORPH", it: "SELEZIONE TESTO · MORPH" }
-      },
-      resize: {
-        d: "M16 60 L38 40 L38 52 L82 52 L82 40 L104 60 L82 80 L82 68 L38 68 L38 80 Z",
-        label: { en: "WINDOW RESIZE · MORPH", it: "RIDIMENSIONAMENTO · MORPH" }
-      }
+      pointer: "M36 16 L36 96 L56 78 L69 104 L82 97 L69 72 L94 71 Z",
+      hand: "M52 16 C57 16 61 20 61 26 L61 48 L67 45 C72 44 76 47 76 52 L82 50 C87 50 91 54 91 60 L91 74 C91 92 78 104 60 104 C44 104 34 94 29 82 L22 68 C20 63 23 58 28 57 C33 56 37 59 41 64 L44 68 L44 26 C44 20 47 16 52 16 Z",
+      text: "M42 18 L78 18 L78 28 L66 28 L66 92 L78 92 L78 102 L42 102 L42 92 L54 92 L54 28 L42 28 Z",
+      resize: "M16 60 L38 40 L38 52 L82 52 L82 40 L104 60 L82 80 L82 68 L38 68 L38 80 Z"
     };
-
-    let currentShape = "pointer";
 
     function triggerMorphPop() {
       if (!lisseMacroWrap || prefersReduced) return;
       lisseMacroWrap.classList.remove("is-morphing");
       void lisseMacroWrap.offsetWidth;
       lisseMacroWrap.classList.add("is-morphing");
-    }
-
-    function syncLisseUI() {
-      const shapeData = LISSE_SHAPES[currentShape] || LISSE_SHAPES.pointer;
-      lisseMacroPath.setAttribute("d", shapeData.d);
-      if (lisseStateTag) {
-        lisseStateTag.textContent = shapeData.label[currentLang] || shapeData.label.en;
-      }
     }
 
     lisseStudio.querySelectorAll("#lisseMaterialTabs .studio-tab").forEach((tab) => {
@@ -1576,20 +1343,17 @@
 
     lisseStudio.querySelectorAll("#lisseShapeTabs .studio-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        currentShape = tab.dataset.shape || "pointer";
-        lisseStudio.dataset.shape = currentShape;
+        const shape = tab.dataset.shape || "pointer";
+        lisseStudio.dataset.shape = shape;
+        lisseMacroPath.setAttribute("d", LISSE_SHAPES[shape] || LISSE_SHAPES.pointer);
         lisseStudio.querySelectorAll("#lisseShapeTabs .studio-tab").forEach((tEl) => {
           const active = tEl === tab;
           tEl.classList.toggle("is-active", active);
           tEl.setAttribute("aria-selected", String(active));
         });
-        syncLisseUI();
         triggerMorphPop();
       });
     });
-
-    updateLisseReadout = syncLisseUI;
-    syncLisseUI();
   }
 
   // ---------- 10. Copy Email Action ----------
